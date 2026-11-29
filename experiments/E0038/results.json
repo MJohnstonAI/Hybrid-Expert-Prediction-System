@@ -1,0 +1,576 @@
+{
+  "experiment": "E0038",
+  "evidence_classification": "INSUFFICIENT_EVIDENCE",
+  "architecture_status": "experimental",
+  "production_authority": 0,
+  "prospective_targets": 0,
+  "source_revision": "7489a55e1f084f8363840d25b3d8f921545d0f3d",
+  "legal_five_sets": 2118760,
+  "frozen_k13_lines": 1287,
+  "lanes": {
+    "Main": {
+      "audit": {
+        "path": "data/draw_history.jsonl",
+        "rows": 52,
+        "first": "2026-06-02",
+        "last": "2026-11-27",
+        "file_sha256_lf": "cfc9c5da6b0912650b53e937bbea77263c3d9aca6e6e0dd0290a06059ee53bd0",
+        "method_counts": {
+          "mechanical_machine": 15,
+          "unknown": 35,
+          "electronic_rng": 2
+        },
+        "official_pending": 0
+      },
+      "targets": 44,
+      "discovery": 28,
+      "later": 16,
+      "reproduced_three_draw_deltas": {
+        "static": 0.013509347977109683,
+        "contraction": -0.0036822789228626858,
+        "expansion": 0.03174978390433239,
+        "translation": 0.01357132283944758,
+        "symmetric": 0.007967129347009671
+      },
+      "chronology_translation_vs_smoothing": {
+        "comparator": "smooth",
+        "observed": 0.005832609484329215,
+        "p": 0.396,
+        "perm_mean": 0.009529922579525184,
+        "perm_95": [
+          -0.017511562784456414,
+          0.035278898810748575
+        ],
+        "holm_p": 1
+      },
+      "all_championship": {
+        "incumbent": {
+          "lines": 132,
+          "log_loss": 14.567026797657167,
+          "brier": 0.0900023554587883,
+          "mean_percentile": 0.49981168230474426,
+          "best_hist": [
+            16,
+            23,
+            4,
+            1,
+            0,
+            0
+          ],
+          "line_hist": [
+            85,
+            39,
+            7,
+            1,
+            0,
+            0
+          ],
+          "mean_hits": 1.1590909090909092,
+          "hit_hist": [
+            11,
+            21,
+            8,
+            3,
+            0,
+            1
+          ],
+          "catastrophes": 32,
+          "retained": 51,
+          "rescued": 0,
+          "displaced": 0,
+          "mean_hit_delta_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "static": {
+          "lines": 132,
+          "log_loss": 14.579850917840881,
+          "brier": 0.09009396107540234,
+          "mean_percentile": 0.5094546080983903,
+          "best_hist": [
+            14,
+            20,
+            10,
+            0,
+            0,
+            0
+          ],
+          "line_hist": [
+            86,
+            34,
+            12,
+            0,
+            0,
+            0
+          ],
+          "mean_hits": 1.3409090909090908,
+          "hit_hist": [
+            8,
+            19,
+            11,
+            6,
+            0,
+            0
+          ],
+          "catastrophes": 27,
+          "retained": 59,
+          "rescued": 33,
+          "displaced": 25,
+          "mean_hit_delta_ci": [
+            -0.22727272727272727,
+            0.568749999999997
+          ]
+        },
+        "dynamic": {
+          "lines": 132,
+          "log_loss": 14.573934547192204,
+          "brier": 0.08999496053193966,
+          "mean_percentile": 0.46472782000278035,
+          "best_hist": [
+            13,
+            21,
+            10,
+            0,
+            0,
+            0
+          ],
+          "line_hist": [
+            73,
+            47,
+            12,
+            0,
+            0,
+            0
+          ],
+          "mean_hits": 1.25,
+          "hit_hist": [
+            10,
+            16,
+            15,
+            3,
+            0,
+            0
+          ],
+          "catastrophes": 26,
+          "retained": 55,
+          "rescued": 34,
+          "displaced": 30,
+          "mean_hit_delta_ci": [
+            -0.3409090909090909,
+            0.4772727272727273
+          ]
+        },
+        "core12": {
+          "lines": 132,
+          "log_loss": 14.569281045108387,
+          "brier": 0.08999710038711858,
+          "mean_percentile": 0.45404518337483846,
+          "best_hist": [
+            14,
+            23,
+            6,
+            1,
+            0,
+            0
+          ],
+          "line_hist": [
+            74,
+            48,
+            9,
+            1,
+            0,
+            0
+          ],
+          "mean_hits": 1.25,
+          "hit_hist": [
+            10,
+            22,
+            6,
+            4,
+            1,
+            1
+          ],
+          "catastrophes": 32,
+          "retained": 55,
+          "rescued": 8,
+          "displaced": 4,
+          "mean_hit_delta_ci": [
+            0.0,
+            0.20454545454545456
+          ]
+        },
+        "core11": {
+          "lines": 132,
+          "log_loss": 14.569281045108387,
+          "brier": 0.08999710038711858,
+          "mean_percentile": 0.45404518337483846,
+          "best_hist": [
+            13,
+            23,
+            5,
+            3,
+            0,
+            0
+          ],
+          "line_hist": [
+            75,
+            48,
+            6,
+            3,
+            0,
+            0
+          ],
+          "mean_hits": 1.25,
+          "hit_hist": [
+            11,
+            20,
+            7,
+            4,
+            1,
+            1
+          ],
+          "catastrophes": 31,
+          "retained": 55,
+          "rescued": 12,
+          "displaced": 8,
+          "mean_hit_delta_ci": [
+            -0.06818181818181818,
+            0.25
+          ]
+        },
+        "full": {
+          "lines": 132,
+          "log_loss": 14.573934547192204,
+          "brier": 0.08999496053193966,
+          "mean_percentile": 0.46472782000278035,
+          "best_hist": [
+            11,
+            27,
+            6,
+            0,
+            0,
+            0
+          ],
+          "line_hist": [
+            80,
+            44,
+            8,
+            0,
+            0,
+            0
+          ]
+        },
+        "random": {
+          "lines": 132,
+          "log_loss": 14.566341569863772,
+          "brier": 0.09,
+          "mean_percentile": 0.5,
+          "best_hist": [
+            6,
+            29,
+            9,
+            0,
+            0,
+            0
+          ],
+          "line_hist": [
+            76,
+            46,
+            10,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "field_scorecards": "Main_fields.csv",
+      "portfolio_scorecards": "Main_championship.jsonl",
+      "conditional_scorecards": "Main_strata.csv",
+      "full_results": "Main_results.json"
+    },
+    "XTRA": {
+      "audit": {
+        "path": "data/powerball_xtra_history.jsonl",
+        "rows": 52,
+        "first": "2026-06-02",
+        "last": "2026-11-27",
+        "file_sha256_lf": "e3bb75b7da749b239e6f0a342b7ca1d20cad49ab888d28681583ae951e7a1fc3",
+        "method_counts": {
+          "unknown": 52
+        },
+        "official_pending": 29
+      },
+      "targets": 44,
+      "discovery": 28,
+      "later": 16,
+      "reproduced_three_draw_deltas": {
+        "static": 0.038223396291133464,
+        "contraction": 0.0008842752562672511,
+        "expansion": -0.009788927320815925,
+        "translation": -0.024085018912940848,
+        "symmetric": 0.01451451184705781
+      },
+      "chronology_translation_vs_smoothing": {
+        "comparator": "smooth",
+        "observed": -0.014477574548783663,
+        "p": 0.132,
+        "perm_mean": -0.00017376228293277155,
+        "perm_95": [
+          -0.02574025831365113,
+          0.024489206390115134
+        ],
+        "holm_p": 1
+      },
+      "all_championship": {
+        "incumbent": {
+          "lines": 88,
+          "log_loss": 14.568028425566158,
+          "brier": 0.09000624478274692,
+          "mean_percentile": 0.42208426154920803,
+          "best_hist": [
+            19,
+            23,
+            2,
+            0,
+            0,
+            0
+          ],
+          "line_hist": [
+            56,
+            30,
+            2,
+            0,
+            0,
+            0
+          ],
+          "mean_hits": 0.9318181818181818,
+          "hit_hist": [
+            12,
+            23,
+            9,
+            0,
+            0,
+            0
+          ],
+          "catastrophes": 35,
+          "retained": 41,
+          "rescued": 0,
+          "displaced": 0,
+          "mean_hit_delta_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "static": {
+          "lines": 88,
+          "log_loss": 14.604564966154905,
+          "brier": 0.08999855766483834,
+          "mean_percentile": 0.4903447653344409,
+          "best_hist": [
+            18,
+            22,
+            4,
+            0,
+            0,
+            0
+          ],
+          "line_hist": [
+            48,
+            36,
+            4,
+            0,
+            0,
+            0
+          ],
+          "mean_hits": 1.4090909090909092,
+          "hit_hist": [
+            4,
+            21,
+            16,
+            3,
+            0,
+            0
+          ],
+          "catastrophes": 25,
+          "retained": 62,
+          "rescued": 36,
+          "displaced": 15,
+          "mean_hit_delta_ci": [
+            0.29545454545454547,
+            0.6590909090909091
+          ]
+        },
+        "dynamic": {
+          "lines": 88,
+          "log_loss": 14.55994602137782,
+          "brier": 0.0899956200409974,
+          "mean_percentile": 0.5572932077338546,
+          "best_hist": [
+            17,
+            20,
+            7,
+            0,
+            0,
+            0
+          ],
+          "line_hist": [
+            49,
+            32,
+            7,
+            0,
+            0,
+            0
+          ],
+          "mean_hits": 1.3181818181818181,
+          "hit_hist": [
+            5,
+            23,
+            13,
+            3,
+            0,
+            0
+          ],
+          "catastrophes": 28,
+          "retained": 58,
+          "rescued": 37,
+          "displaced": 20,
+          "mean_hit_delta_ci": [
+            0.06818181818181818,
+            0.7272727272727273
+          ]
+        },
+        "core12": {
+          "lines": 88,
+          "log_loss": 14.563669459630473,
+          "brier": 0.08999976165278738,
+          "mean_percentile": 0.5510027413118136,
+          "best_hist": [
+            18,
+            24,
+            2,
+            0,
+            0,
+            0
+          ],
+          "line_hist": [
+            55,
+            31,
+            2,
+            0,
+            0,
+            0
+          ],
+          "mean_hits": 0.9545454545454546,
+          "hit_hist": [
+            11,
+            24,
+            9,
+            0,
+            0,
+            0
+          ],
+          "catastrophes": 35,
+          "retained": 42,
+          "rescued": 3,
+          "displaced": 2,
+          "mean_hit_delta_ci": [
+            -0.06818181818181818,
+            0.09090909090909091
+          ]
+        },
+        "core11": {
+          "lines": 88,
+          "log_loss": 14.563669459630473,
+          "brier": 0.08999976165278738,
+          "mean_percentile": 0.5510027413118136,
+          "best_hist": [
+            18,
+            23,
+            3,
+            0,
+            0,
+            0
+          ],
+          "line_hist": [
+            54,
+            31,
+            3,
+            0,
+            0,
+            0
+          ],
+          "mean_hits": 0.9772727272727273,
+          "hit_hist": [
+            11,
+            23,
+            10,
+            0,
+            0,
+            0
+          ],
+          "catastrophes": 34,
+          "retained": 43,
+          "rescued": 6,
+          "displaced": 4,
+          "mean_hit_delta_ci": [
+            -0.045454545454545456,
+            0.1590909090909091
+          ]
+        },
+        "full": {
+          "lines": 88,
+          "log_loss": 14.55994602137782,
+          "brier": 0.0899956200409974,
+          "mean_percentile": 0.5572932077338546,
+          "best_hist": [
+            14,
+            21,
+            9,
+            0,
+            0,
+            0
+          ],
+          "line_hist": [
+            51,
+            28,
+            9,
+            0,
+            0,
+            0
+          ]
+        },
+        "random": {
+          "lines": 88,
+          "log_loss": 14.566341569863772,
+          "brier": 0.09,
+          "mean_percentile": 0.5,
+          "best_hist": [
+            10,
+            23,
+            10,
+            1,
+            0,
+            0
+          ],
+          "line_hist": [
+            44,
+            33,
+            10,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "field_scorecards": "XTRA_fields.csv",
+      "portfolio_scorecards": "XTRA_championship.jsonl",
+      "conditional_scorecards": "XTRA_strata.csv",
+      "full_results": "XTRA_results.json"
+    }
+  },
+  "corrected_external_reproduction": "boundary_audit.json",
+  "primary_inference": "inference.json",
+  "sensitivity_influence_and_expanded_tests": "robustness.json",
+  "all_external_benchmarks_match": true
+}

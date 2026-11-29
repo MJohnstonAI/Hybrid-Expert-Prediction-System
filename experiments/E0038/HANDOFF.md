@@ -1,0 +1,40 @@
+# E0038 · Handoff for ChatGPT independent audit
+
+**Decision as of November 29, 2026.** Ten of ten supplied three-draw means reproduce at five decimal places. XTRA parallel translation is the directional hypothesis worth carrying into a fresh replication. The stronger claim that pair motion predicts future draws remains **INSUFFICIENT_EVIDENCE**. There is no validated portfolio improvement and the experiment has zero slate authority.
+
+### What was tested
+
+The canonical ledgers at revision `7489a55e1f084f8363840d25b3d8f921545d0f3d` each contain 52 active-era draws, June 2 through November 27. Only the five winning coordinates enter these models. The two games never share fitted counts, priors learned from data, validation choices or target outcomes. Main mix is 15 mechanical, 2 electronic and 35 unknown rows. XTRA has 52 unknown-method rows and 29 rows tagged pending official source verification. The analysis uses the project's canonical records. It provides no independent certification of the drawings.
+
+Eight initial draws precede the 44 scored targets. The discovery window runs June 30–October 2 (28 targets), the later historical window October 6–November 27 (16). No future outcome has been scored. ChatGPT's reference means already exposed all 44 targets in aggregate before this work. The E0030-style arm reuses its original forecast and posterior update from the sixth draw, with the seeded marginal-K13 convention from the November acquisition audit. It is a reconstructed comparator, and the budget portfolios are E0038 decisions.
+
+### Where the result changes interpretation
+
+1. **Boundary behavior explains the reproduction discrepancy.** The first implementation produced eight matches. For adjacent source endpoints, contraction can have no legal move. Retaining the original pair on that event reconciles the other two means, Main −.00368 and XTRA +.00088. The unamended strict implementation gives −.00426 and +.01405. Only three Main targets but thirteen XTRA targets had an affected source. The phase-two grid and championship kept the first implementation. Use boundary_audit.json for the final external reproduction and the lane results for the frozen derivative tournament.
+2. **The XTRA temporal interpretation is unresolved.** Translation at the original settings scored −.00886 in discovery, −.05073 later, and −.02409 overall versus uniform. Its paired 95% draw-block interval was [−.06830, +.01279]. Undirected smoothing recovered −.00961, degree-preserving rewired translation −.01259. The incremental translation advantage over smoothing was −.01448, permutation p=.132, Holm p=1.000. A simpler unseen-last-eight field reached −.04966. Static recurrence scored +.03822. Generic smoothing and cold-number exposure explain credible alternatives. The available draws cannot reliably apportion the difference among these effects and chance.
+3. **A direct test of pair information is available.** A maximum-entropy product-weight law on legal five-sets matches all 50 translated inclusion probabilities to tolerance 1e−12. On XTRA the joint field beat this law by −.02644 nats [−.06348, +.00609]. The point estimate favors pair interactions, while the interval admits a unary explanation. This construction allows an auditor to test the precise interaction claim without changing marginal Brier or expected marginal K13 hits.
+4. **The largest Main improvement depends on one observation.** Triplet deformation scored −.04845 overall. Removing October 27 gives +.00530 on the remaining 43 targets. Main contraction changed sign later. XTRA velocity weakened later, acceleration changed sign, and oscillation, separation reversion and the shared-endpoint graph gave no stable incremental advantage. These are discrete coordinate kernels on an unordered set. Draws do not identify persistent physical pairs.
+5. **Acquisition and purchasing-budget outcomes diverged.** Main Core11 + 2 rescued 12 winning coordinates and displaced eight, with three same-line 3/5 outcomes in 132 lines. XTRA Core11 + 2 rescued six and displaced four, with zero same-line 3/5 in 88 lines. Dynamic-only K13 retained 55/220 Main and 58/220 XTRA coordinates against uniform expectation 57.2. Removing compression left the identical field but produced no three-match draw in either game. No arm produced a four-match line. The exact null exposure makes four-match outcomes very rare at these budgets.
+
+### Suggested independent challenge
+
+- Reimplement the source mass and score a winning line analytically. If L is a legal line, its probability is `(alpha/C(50,5) + sum[w(S)/C(50-|S|,5-|S|) for S subset L]) / (alpha + sum[w(S)])`. First reproduce both activations and the two empty-source conventions. Verify that a candidate in a large neighbourhood receives less individual mass. Use the lane LF-normalized dataset digests to distinguish data drift from implementation differences.
+- Recompute XTRA translation against smoothing, rewiring and the same-marginal unary field on the same 44 target dates. Hold complete draws together in randomization and bootstrap. Whole-draw exchangeability is an assumption, particularly for mixed-method Main. The rewiring null preserves endpoint degree exactly, but small active graphs and a finite switch chain can leave little freedom. It is a control over source topology and is not a uniform sampler of all graphs.
+- Audit the direction of the scores. A calibrated uniform law has log loss 14.566342, Brier .09 and percentile .5. Field scorecards average K13 cutoff ties. Operational baskets and submitted lines must instead use their frozen deterministic priorities. Global percentiles use all 2,118,760 lines. Basket ranks only exist on complete containment. Per-field intervals are unadjusted and overlapping source observations are not independent replicates.
+- Treat the 144 sensitivity cells per game, extension fields, boundary reconciliations, 32 factor contrasts, two time windows and seven portfolio arms as search exposure. The Holm and uniform-likelihood tests answer different null hypotheses. Neither corrects undocumented upstream experimentation, and the conditional-cell intervals and portfolio counts are descriptive. Alternative trajectory correspondences and global coverage objectives remain untested.
+- For a successor, register **one XTRA translation field** at the original parameters against uniform, equal-marginal unary, undirected smoothing and the existing eight-draw absence control. Save hashes and forecasts before each of the next 52 outcomes. Score exact-line loss first, keep the later assembly analysis secondary and freeze a single terminal comparison and multiplicity rule before starting. Establish an independently justified minimum useful difference and assess power before considering authority. Main can remain a separate reference lane. The 52-draw proposal is a replication horizon, not a guarantee of adequate power.
+
+### Reproduction and artifacts
+
+From the repository root with Python and NumPy, run the following in order. The original run used Python 3.15.0 and NumPy 2.5.4. Each lane can also be replayed separately before running `reproduce.py combine`.
+
+```powershell
+python experiments/E0038/reproduce.py all
+python experiments/E0038/boundary_audit.py
+python experiments/E0038/diagnostics.py
+python -m unittest discover -s experiments/E0038 -p test_reproduction.py -v
+```
+
+[Findings and championship tables](findings.md) · [research protocol](hypothesis.md) · [source reproduction](reproductions/preliminary.md) · [machine-readable index](results.json) · [architecture decision](decision.md).
+
+The two `*_fields.csv` files contain one record per draw and field. The two `*_championship.jsonl` files retain the actual winning line, all selected lines, hits, baskets, rescue accounting, field scores, and exact rank percentiles. The two `*_strata.csv` files retain draw-level source exposures. `*_results.json` contains discovery, later and all-window summaries. `inference.json` gives the original testing family. `robustness.json` and `boundary_audit.csv` identify the post-replay analyses. Peer review remains open.
