@@ -1,0 +1,30 @@
+experiment_id: E0039
+stage: candidate_funnel
+architecture: shadow
+production_weight: 0
+baseline_revision: 44b673ee453192f76893480baeb58832d36e94d2
+canonical_start: "2026-06-02"
+historical_cutoff: "2026-11-27"
+first_prospective_target: "2026-12-01"
+horizon_per_game: 52
+target_id_range:
+  Main: [53, 104]
+  XTRA: [1777, 1828]
+fixed_challengers:
+  Main: {group: incumbent_top13, odds_multiplier: 0.8}
+  XTRA: {group: absent_last_eight, odds_multiplier: 1.25}
+challenger_mixture: {E0030: 0.5, normalized_group_field: 0.5}
+selection: highest 13 exact inclusion marginals
+ties: E0038 seeded priority with marginals rounded to 14 decimal places
+comparators: [incumbent, uniform, frequency, recent5, exact_random_k13]
+advance_criterion:
+  paired_mean_hits_gain_vs_incumbent_at_least: 0.10
+  mean_hits_strictly_above: 1.30
+  mean_log_loss: strictly_below_uniform_frequency_recent5_and_incumbent
+  paired_hit_interval: 97.5_percent_per_lane_two_sided_block_bootstrap_lower_bound_above_zero
+  bootstrap_replicates: 10000
+  bootstrap_block_length: 4
+  bootstrap_seed: 20261129
+  look: once_at_52_draws
+  authority_if_passed: independent_review_only
+freeze_details: HANDOFF.md
