@@ -6,10 +6,10 @@
   "predecessor_label": "PowerBall Plus",
   "canonical_ledger": "data/powerball_xtra_history.jsonl",
   "schema": "data/powerball_xtra_schema.json",
-  "canonical_row_count": 52,
+  "canonical_row_count": 54,
   "first_canonical_draw_date": "2026-06-02",
-  "latest_canonical_draw_date": "2026-11-27",
-  "latest_canonical_draw_id": 1776,
+  "latest_canonical_draw_date": "2026-12-04",
+  "latest_canonical_draw_id": 1778,
   "latest_data_quality": "externally_corroborated_independent_public_archives_pending_official_sizekhaya_verification",
   "missing_expected_draw_dates": [],
   "state_is_complete_through_latest_expected_draw": true,
@@ -57,7 +57,9 @@
       "2026-11-17",
       "2026-11-20",
       "2026-11-24",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-12-01",
+      "2026-12-04"
     ],
     "rule": "Do not strip pending_official_source_verification flags or represent these rows as official-source verified until the configured official source is successfully checked."
   },
@@ -80,6 +82,7 @@
     "Active XTRA canonical ledger date-complete through 2026-11-03: 45 Tuesday/Friday draws from 2026-06-02, draw IDs 1725-1769. Prior notes are historical point-in-time states.",
     "2026-11-27 reconciliation: appended six Main and six XTRA results for 2026-11-06 through 2026-11-24, Main draw IDs 46–51 and XTRA draw IDs 1770–1775, corroborated against lottery.co.za, powerball.net and za.national-lottery.com. Configured official XTRA endpoint returned HTTP 403; six new XTRA rows remain explicitly pending official-source verification. No draw mechanism or machine inferred.",
     "Canonical XTRA ledger is date-complete through 2026-11-24: 51 Tuesday/Friday draws since 2026-06-02, draw IDs 1725–1775. Earlier notes are retained historical point-in-time statements.",
-    "2026-11-29 reconciliation: appended 2026-11-27 XTRA draw 1776 using lottery.co.za and independently corroborated powerball.net, eNCA and The Citizen results; configured official endpoint HTTP 403. Canonical XTRA ledger date-complete through 2026-11-27 (52 rows, IDs 1725–1776). Machine and mechanism unknown; official-source verification pending."
+    "2026-11-29 reconciliation: appended 2026-11-27 XTRA draw 1776 using lottery.co.za and independently corroborated powerball.net, eNCA and The Citizen results; configured official endpoint HTTP 403. Canonical XTRA ledger date-complete through 2026-11-27 (52 rows, IDs 1725–1776). Machine and mechanism unknown; official-source verification pending.",
+    "2026-12-05 reconciliation: appended 2026-12-01 and 2026-12-04 XTRA draws 1777–1778, corroborated against lottery.co.za and powerball.net 2026 results histories and consistent with The Citizen; configured official endpoint returned a client-rendered shell with no results. Canonical XTRA ledger date-complete through 2026-12-04 (54 rows, IDs 1725–1778). Machine and mechanism unknown; official-source verification pending."
   ]
 }
