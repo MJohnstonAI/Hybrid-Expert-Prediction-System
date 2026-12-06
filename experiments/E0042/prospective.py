@@ -3,16 +3,19 @@ import argparse
 from collections import deque
 from datetime import date, datetime, timedelta, timezone
 import hashlib
+from itertools import combinations
 import json
 import math
 import os
 from pathlib import Path
+import random
 import tempfile
 from urllib.parse import urlparse
 
 from replay import ROOT, Mixture, SEED, basket, freeze_k13, prefix_fields
 from prototype import basket_mass
 from k13_scoring import score_k13_fields
+from score_prediction import score_prediction
 from validate_draws import DEFAULT_LEDGER, load_jsonl, validate_rows
 
 TARGET = "2026-12-08"
@@ -21,6 +24,9 @@ SAST = timezone(timedelta(hours=2))
 CYCLE = ROOT / "cycles" / TARGET
 FREEZE = CYCLE / "pre_draw/main_k13.json"
 SCORE = CYCLE / "post_draw/main_k13_scorecard.json"
+LINES = CYCLE / "pre_draw/main_paper_lines.json"
+LINE_SCORE = CYCLE / "post_draw/main_paper_lines_scorecard.json"
+BASKET_HASH = "3be2f27816ee8cc46fa5003eb4db34791c244943642e8fb52fa91eb3088f684a"
 ARMS = {"adaptive_discount": "recency_update", "e0039": "hard", "recent5": "recent5"}
 UNIFORM = 1 / math.comb(50, 5)
 
@@ -74,6 +80,50 @@ def make_freeze(rows, now):
     return dict(**payload, forecast_sha256=digest(payload))
 
 
+def line_probability(field, line):
+    return sum(c["share"] * math.prod(c["weights"][n-1] for n in line) / c["normalizer"]
+               for c in field["components"])
+
+
+def freeze_lines(artifact, rows, now):
+    if now.astimezone(SAST).date() >= date.fromisoformat(TARGET) or len(rows) != 54:
+        raise ValueError("The three lines must be frozen before the target date and reveal")
+    if score(artifact, rows)["forecast_sha256"] != BASKET_HASH:
+        raise ValueError("Expected the published December 8 K13 parent")
+    bonuses = random.Random(int(BASKET_HASH, 16)).sample(range(1, 17), len(ARMS))
+    slates = []
+    for arm, bonus in zip(ARMS, bonuses):
+        field = artifact["fields"][arm]
+        ranked = sorted(combinations(sorted(field["basket"]), 5),
+                        key=lambda line: (-round(line_probability(field, line) / UNIFORM, 12), line))
+        chosen = next(line for line in ranked if all(len(set(line).intersection(s["main"])) <= 2 for s in slates))
+        slates.append(dict(lane=arm, main=list(chosen), powerball=bonus,
+                           full_line_probability=line_probability(field, chosen)))
+    payload = dict(game="Main", target_draw_date=TARGET, target_draw_id=55, generated_at=now.isoformat(),
+                   status="paper_trading_only", basket_forecast_sha256=BASKET_HASH, slates=slates)
+    return dict(**payload, lines_sha256=digest(payload))
+
+
+def score_lines(line_artifact, baskets, basket_result, rows):
+    payload = line_artifact.copy()
+    sha = payload.pop("lines_sha256")
+    if (digest(payload) != sha or payload["basket_forecast_sha256"] != BASKET_HASH
+            or basket_result["forecast_sha256"] != BASKET_HASH or payload["game"] != "Main"
+            or payload["target_draw_date"] != TARGET or payload["target_draw_id"] != 55
+            or datetime.fromisoformat(payload["generated_at"]).astimezone(SAST).date() >= date.fromisoformat(TARGET)
+            or [s["lane"] for s in payload["slates"]] != list(ARMS)):
+        raise ValueError("Paper line freeze failed identity, time or hash verification")
+    for line in payload["slates"]:
+        if not set(line["main"]).issubset(baskets["fields"][line["lane"]]["basket"]):
+            raise ValueError("Paper line is outside its frozen basket")
+    result = dict(status=basket_result["status"], target_date=TARGET, basket_forecast_sha256=BASKET_HASH,
+                  lines_sha256=sha)
+    if result["status"] == "scored":
+        report = score_prediction(payload, rows[54])
+        result.update(target=report["target"], per_line=report["per_slate"], portfolio=report["portfolio_metrics"])
+    return result
+
+
 def score(artifact, rows):
     payload = artifact.copy()
     sha = payload.pop("forecast_sha256")
@@ -96,8 +146,7 @@ def score(artifact, rows):
     fields = payload["fields"]
     metrics = score_k13_fields(fields, line)
     for name, field in fields.items():
-        p = sum(c["share"] * math.prod(c["weights"][n-1] for n in line) / c["normalizer"]
-                for c in field["components"])
+        p = line_probability(field, line)
         m = metrics[name]
         hits = m["actual_hits"]
         m.update(matched=sorted(set(line).intersection(field["basket"])), exactly_four=hits == 4,
@@ -113,7 +162,7 @@ def score(artifact, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("freeze", "score"))
+    parser.add_argument("action", choices=("freeze", "freeze-lines", "score"))
     parser.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER)
     args = parser.parse_args()
     numbered = load_jsonl(args.ledger)
@@ -126,14 +175,22 @@ def main():
         write_once(FREEZE, record)
         print(record["forecast_sha256"])
         return
-    record = score(json.loads(FREEZE.read_text(encoding="utf-8")), rows)
+    baskets = json.loads(FREEZE.read_text(encoding="utf-8"))
+    if args.action == "freeze-lines":
+        record = freeze_lines(baskets, rows, datetime.now(SAST))
+        write_once(LINES, record)
+        print(record["lines_sha256"])
+        return
+    record = score(baskets, rows)
+    lines = score_lines(json.loads(LINES.read_text(encoding="utf-8")), baskets, record, rows)
     if record["status"] == "scored":
-        try:
-            write_once(SCORE, record)
-        except FileExistsError:
-            if json.loads(SCORE.read_text(encoding="utf-8")) != record:
-                raise ValueError("Existing scorecard differs from the verified result")
-    print(json.dumps(record, indent=2))
+        for path, report in ((SCORE, record), (LINE_SCORE, lines)):
+            try:
+                write_once(path, report)
+            except FileExistsError:
+                if json.loads(path.read_text(encoding="utf-8")) != report:
+                    raise ValueError(f"Existing scorecard differs from verified result: {path}")
+    print(json.dumps(dict(**record, paper_lines=lines), indent=2))
 
 
 if __name__ == "__main__":

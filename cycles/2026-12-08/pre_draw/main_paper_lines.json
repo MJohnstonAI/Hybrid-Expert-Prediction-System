@@ -1,0 +1,47 @@
+{
+  "game": "Main",
+  "target_draw_date": "2026-12-08",
+  "target_draw_id": 55,
+  "generated_at": "2026-12-06T08:05:07.166401+02:00",
+  "status": "paper_trading_only",
+  "basket_forecast_sha256": "3be2f27816ee8cc46fa5003eb4db34791c244943642e8fb52fa91eb3088f684a",
+  "slates": [
+    {
+      "lane": "adaptive_discount",
+      "main": [
+        12,
+        14,
+        17,
+        19,
+        30
+      ],
+      "powerball": 10,
+      "full_line_probability": 7.219587093987856e-07
+    },
+    {
+      "lane": "e0039",
+      "main": [
+        2,
+        19,
+        27,
+        37,
+        38
+      ],
+      "powerball": 7,
+      "full_line_probability": 5.487658315835956e-07
+    },
+    {
+      "lane": "recent5",
+      "main": [
+        4,
+        7,
+        21,
+        39,
+        43
+      ],
+      "powerball": 6,
+      "full_line_probability": 9.210238257820303e-07
+    }
+  ],
+  "lines_sha256": "42bfefcccd1870432b9ce51f6d69e58d1e3f49924182e87fca52860c3c3aa7f1"
+}

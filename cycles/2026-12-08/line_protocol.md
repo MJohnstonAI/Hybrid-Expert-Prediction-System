@@ -1,0 +1,7 @@
+# Three Main paper lines for 8 December 2026
+
+Use the Main K13 freeze in commit `3ae1cd6a228c89a7e3bd05a5386cdbfeb61d3da0`. This supplement has one line per arm in the original protocol order: adaptive discount, E0039, five-draw recency. Enumerate all 1,287 five-sets in each arm's 13-number basket. Take the highest-probability line eligible under that arm's frozen joint distribution. Eligibility requires at most two coordinates shared with each previously selected line. This keeps their four-or-more-Main coverage disjoint. Rank by probability divided by the uniform line probability and rounded to 12 decimals. Break ties by ascending lexicographic line order.
+
+Assign three distinct PowerBalls in arm order using Python Random seeded by the integer value of the published K13 forecast's hex digest, sampling three values without replacement from 1 through 16. The marginal PowerBall baseline is uniform. No fitted bonus-ball signal or combination lift is claimed. Budget is three lines total, one Main draw, paper trading only.
+
+The supplement must be frozen before 8 December SAST. After verification of the Main result, run `python experiments/E0042/prospective.py score`. The two scorecards live in `post_draw/`. Each line receives its own main-number matches and separate PowerBall match flag. Combined Main plus PowerBall metrics require both on the same line. A single draw has no promotion authority.

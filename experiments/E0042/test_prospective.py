@@ -1,4 +1,5 @@
 import json
+from itertools import combinations
 import math
 from pathlib import Path
 import tempfile
@@ -48,3 +49,26 @@ class FrozenMainTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 p.write_once(path, {"replacement": True})
             self.assertEqual(json.loads(path.read_text()), {"original": True})
+
+    def test_published_lines_and_same_line_powerball(self):
+        artifact = json.loads(p.LINES.read_text(encoding="utf-8"))
+        lines = artifact["slates"]
+        self.assertEqual(len({s["powerball"] for s in lines}), 3)
+        for i, slate in enumerate(lines):
+            field = self.freeze["fields"][slate["lane"]]
+            candidates = list(combinations(sorted(field["basket"]), 5))
+            self.assertEqual(len(candidates), 1287)
+            eligible = [c for c in candidates if all(len(set(c) & set(s["main"])) <= 2 for s in lines[:i])]
+            best = max(eligible, key=lambda c: round(p.line_probability(field, c) / p.UNIFORM, 12))
+            self.assertEqual(tuple(slate["main"]), best)
+            for pb in [slate["powerball"], lines[(i+1) % 3]["powerball"]]:
+                rows = self.rows + [dict(self.result(slate["main"]), powerball=pb)]
+                record = p.score_lines(artifact, self.freeze, p.score(self.freeze, rows), rows)
+                scored = record["per_line"][i]
+                self.assertEqual(scored["main_hits"], 5)
+                self.assertEqual(scored["powerball_hit"], pb == slate["powerball"])
+                self.assertEqual(record["portfolio"]["full_5_plus_powerball"], int(pb == slate["powerball"]))
+        pending = p.score(self.freeze, self.rows)
+        self.assertNotIn("per_line", p.score_lines(artifact, self.freeze, pending, self.rows))
+        with self.assertRaises(ValueError):
+            p.score_lines(dict(artifact, lines_sha256="wrong"), self.freeze, pending, self.rows)
