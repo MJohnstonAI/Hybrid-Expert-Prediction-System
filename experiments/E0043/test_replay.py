@@ -45,9 +45,14 @@ class Checks(unittest.TestCase):
             lines = portfolio(list(range(1, k+1)))
             self.assertEqual(len(set(lines)), min(20, math.comb(k, 5)))
             self.assertTrue(all(len(set(l)) == 5 for l in lines))
-            self.assertIn(tuple(sorted((*lines[0][:4], 50))), coverage(lines))
-        self.assertEqual(sum(max(len(set(w) & set(l)) for l in lines) >= 4
-                             for w in combinations(range(1, 14), 5)), 788)
+            union = coverage(lines)
+            self.assertIn(tuple(sorted((*lines[0][:4], 50))), union)
+            internal = sum(max(w) <= k for w in union)
+            quartets = len({q for line in lines for q in combinations(line, 4)})
+            self.assertEqual(internal + (50-k)*quartets, len(union))
+            if k in (7, 10, 13):
+                self.assertEqual((internal, quartets),
+                                 {7: (21, 35), 10: (251, 87), 13: (788, 100)}[k])
 
     def test_controls(self):
         # K13 freezes at 0174eab (both games) and 64917db (Main).
