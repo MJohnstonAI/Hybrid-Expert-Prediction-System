@@ -1,0 +1,91 @@
+{
+  "status": "scored",
+  "game": "Main",
+  "target_date": "2026-12-08",
+  "target_draw_id": 55,
+  "main_numbers": [
+    8,
+    15,
+    21,
+    22,
+    38
+  ],
+  "source_url": "https://www.powerball.net/southafrica/results/2026-12-08",
+  "forecast_sha256": "3be2f27816ee8cc46fa5003eb4db34791c244943642e8fb52fa91eb3088f684a",
+  "uniform_line_probability": 4.719741735732221e-07,
+  "metrics": {
+    "adaptive_discount": {
+      "actual_hits": 1,
+      "expected_hits": 1.374068544168578,
+      "actual_minus_expected": -0.37406854416857804,
+      "random_expected_hits": 1.3,
+      "actual_minus_random": -0.30000000000000004,
+      "expected_minus_random": 0.074068544168578,
+      "recent5_expected_hits": 1.4087539873104646,
+      "recent5_actual_hits": 2,
+      "actual_minus_recent5": -1,
+      "expected_minus_recent5": -0.034685443141886596,
+      "matched": [
+        21
+      ],
+      "exactly_four": false,
+      "four_plus": false,
+      "all_five": false,
+      "p_four_plus": 0.016397749838050965,
+      "p_five": 0.0008240648759002232,
+      "full_line_probability": 4.442671514498328e-07,
+      "line_log_loss": 14.626839763003934,
+      "line_log_loss_minus_uniform": 0.06049819314016352,
+      "line_log_loss_minus_recent5": 0.09508378407690188
+    },
+    "e0039": {
+      "actual_hits": 1,
+      "expected_hits": 1.333976683175248,
+      "actual_minus_expected": -0.333976683175248,
+      "random_expected_hits": 1.3,
+      "actual_minus_random": -0.30000000000000004,
+      "expected_minus_random": 0.033976683175247935,
+      "recent5_expected_hits": 1.4087539873104646,
+      "recent5_actual_hits": 2,
+      "actual_minus_recent5": -1,
+      "expected_minus_recent5": -0.07477730413521666,
+      "matched": [
+        38
+      ],
+      "exactly_four": false,
+      "four_plus": false,
+      "all_five": false,
+      "p_four_plus": 0.014577599625502384,
+      "p_five": 0.0007035889951921236,
+      "full_line_probability": 4.3659231660968056e-07,
+      "line_log_loss": 14.644265991222522,
+      "line_log_loss_minus_uniform": 0.07792442135875087,
+      "line_log_loss_minus_recent5": 0.1125100122954894
+    },
+    "recent5": {
+      "actual_hits": 2,
+      "expected_hits": 1.4087539873104646,
+      "actual_minus_expected": 0.5912460126895354,
+      "random_expected_hits": 1.3,
+      "actual_minus_random": 0.7,
+      "expected_minus_random": 0.1087539873104646,
+      "recent5_expected_hits": 1.4087539873104646,
+      "recent5_actual_hits": 2,
+      "actual_minus_recent5": 0,
+      "expected_minus_recent5": 0.0,
+      "matched": [
+        15,
+        21
+      ],
+      "exactly_four": false,
+      "four_plus": false,
+      "all_five": false,
+      "p_four_plus": 0.018096887920314886,
+      "p_five": 0.000940748608571786,
+      "full_line_probability": 4.885832409144644e-07,
+      "line_log_loss": 14.531755978927032,
+      "line_log_loss_minus_uniform": -0.03458559093673846,
+      "line_log_loss_minus_recent5": 0.0
+    }
+  }
+}

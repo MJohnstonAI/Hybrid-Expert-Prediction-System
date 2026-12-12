@@ -1,0 +1,8 @@
+{
+  "status": "superseded_pre_draw",
+  "reason": "Correct experiment ID collision with the independently maintained Astra E0032 package; identical slate, probabilities, parameters and replay scores.",
+  "superseded_at_utc": "2026-09-10T17:16:49.738565+00:00",
+  "current_artifact": "cycles/2026-09-11/pre_draw/gpt6_e0034_main_top10_v1.json",
+  "original_unchanged": true,
+  "numeric_lines_unchanged": true
+}

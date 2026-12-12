@@ -1,0 +1,9 @@
+# 8 December 2026 · Prospective Main K13 comparison
+
+One paper-trading target, Main ledger ID 55. Train on the 54 Main draws from 2 June through 4 December. Compare the E0042 adaptive recency discount, the registered E0039 Main discount, and E0030 five-draw recency. Use the existing expanding-prefix likelihood updates from draw six, fixed odds multiplier 0.8, E0039 seeded priority, 14-decimal tie precision and exactly 13 candidates per arm. The separate bonus ball is outside the endpoint.
+
+Before 8 December SAST, freeze the selected coordinates, all inclusion marginals, exact normalized legal-line distributions, expected hits, probability of retaining four or more winners and probability of retaining five. Primary probability metric is the probability assigned to the realized unordered five-number Main line and its negative natural logarithm. Compare to uniform over 2,118,760 lines and to the frozen recent-five field. Score each basket on observed hits, actual minus expected, actual minus 1.30, actual minus recent-five, exactly four, four or more and all five. Retaining all five means the winning line is among the 1,287 lines inside K13.
+
+Three fixed arms, one draw, zero permission to change selection or promote an arm on this result. Architecture status is shadow and evidence classification is INSUFFICIENT_EVIDENCE. This Main comparison is scored independently of the original paired Main/XTRA E0039 study.
+
+From the repository root run `python experiments/E0042/prospective.py score`. It reads the pre-draw artifact and returns a pending status until the validated Main ledger includes the corroborated result. With a current ledger in a different checkout, supply `--ledger PATH`. After reveal it writes the scorecard once under `post_draw/`. Preserve the exact published pre-draw commit and its GitHub push timestamp.
