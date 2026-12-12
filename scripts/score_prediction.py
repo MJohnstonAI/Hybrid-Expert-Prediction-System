@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from k13_scoring import score_k13_fields
 from portfolio_orchestration import portfolio_coverage
 from validate_draws import DEFAULT_LEDGER, load_jsonl, validate_rows
 
@@ -145,7 +146,7 @@ def score_prediction(prediction: dict[str, Any], target: dict[str, Any]) -> dict
     portfolio = summarize(per_slate)
     portfolio.update(portfolio_coverage(prediction["slates"]))
     portfolio.update(_overlap_summary(prediction["slates"]))
-    return {
+    report = {
         "scored_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "status": "paper_trading_calibration_only",
         "prediction_target_draw_date": prediction["target_draw_date"],
@@ -163,6 +164,9 @@ def score_prediction(prediction: dict[str, Any], target: dict[str, Any]) -> dict
             "pre-draw reports and compare against random/null baselines before changing architecture."
         ),
     }
+    if "k13_fields" in prediction:
+        report["k13_metrics"] = score_k13_fields(prediction["k13_fields"], target["main_numbers"])
+    return report
 
 
 def _load_target(ledger_path: Path, target_date: str) -> dict[str, Any]:

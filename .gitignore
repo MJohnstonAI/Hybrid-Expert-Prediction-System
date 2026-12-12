@@ -12,3 +12,6 @@ outputs/**/*.csv
 outputs/**/*.parquet
 outputs/**/*.pkl
 outputs/**/candidate_pool_*.jsonl
+# local git worktrees and auditor bundles (not repository content)
+.worktrees/
+E0038-auditor-package.zip

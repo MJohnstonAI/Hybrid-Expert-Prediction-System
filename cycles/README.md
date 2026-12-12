@@ -39,6 +39,22 @@ Before the draw result is known, freeze:
 
 Once frozen, do not regenerate these artifacts using the known outcome.
 
+For each model-backed K13, call `freeze_k13(basket, marginal_inclusion)` from
+`scripts/k13_scoring.py` before writing the forecast. Supply the 13 coordinates
+actually selected and the model's 50 pre-draw anywhere-inclusion probabilities
+in number order (1 through 50). Their sum over the selected 13 gives the expected
+number of winners retained. Freeze the same game's `recent5` comparator alongside
+it using its own basket, marginals and the same data cutoff. HEPS's recency model
+weights a number by one plus its count in the previous five draws divided by ten,
+then normalizes the product of weights over legal five-number lines.
+
+For a paper-trading prediction slate, store these records under `k13_fields`,
+keyed by model name, including `recent5`. The usual `scripts/score_prediction.py`
+command reports `k13_metrics` after reveal. Each row compares actual hits with the
+model expectation, the exact random expectation of 1.30, and actual hits in the
+frozen recency basket. Expected-hit differences are also reported. E0039 uses
+the same fields in its own hashed forecast and reports them via its score command.
+
 ## Post-draw analysis
 
 After the actual result is appended and validated:

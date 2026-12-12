@@ -1,0 +1,93 @@
+{
+  "status": "scored",
+  "target_date": "2026-12-08",
+  "basket_forecast_sha256": "3be2f27816ee8cc46fa5003eb4db34791c244943642e8fb52fa91eb3088f684a",
+  "lines_sha256": "42bfefcccd1870432b9ce51f6d69e58d1e3f49924182e87fca52860c3c3aa7f1",
+  "target": {
+    "draw_id": 55,
+    "draw_date": "2026-12-08",
+    "main_numbers": [
+      8,
+      15,
+      21,
+      22,
+      38
+    ],
+    "powerball": 12
+  },
+  "per_line": [
+    {
+      "rank": 1,
+      "lane": "adaptive_discount",
+      "main": [
+        12,
+        14,
+        17,
+        19,
+        30
+      ],
+      "powerball": 10,
+      "main_hits": 0,
+      "matched_main_numbers": [],
+      "powerball_hit": false
+    },
+    {
+      "rank": 2,
+      "lane": "e0039",
+      "main": [
+        2,
+        19,
+        27,
+        37,
+        38
+      ],
+      "powerball": 7,
+      "main_hits": 1,
+      "matched_main_numbers": [
+        38
+      ],
+      "powerball_hit": false
+    },
+    {
+      "rank": 3,
+      "lane": "recent5",
+      "main": [
+        4,
+        7,
+        21,
+        39,
+        43
+      ],
+      "powerball": 6,
+      "main_hits": 1,
+      "matched_main_numbers": [
+        21
+      ],
+      "powerball_hit": false
+    }
+  ],
+  "portfolio": {
+    "lines": 3,
+    "best_main_hits": 1,
+    "total_main_hits": 2,
+    "lines_with_2_plus": 0,
+    "lines_with_3_plus": 0,
+    "lines_with_4_plus": 0,
+    "lines_with_exactly_3": 0,
+    "lines_with_exactly_4": 0,
+    "lines_with_exactly_5": 0,
+    "powerball_hits": 0,
+    "joint_2_plus_and_powerball": 0,
+    "joint_3_plus_and_powerball": 0,
+    "joint_4_plus_and_powerball": 0,
+    "full_5_plus_powerball": 0,
+    "three_plus_rate_per_line": 0.0,
+    "joint_three_plus_powerball_rate_per_line": 0.0,
+    "line_count": 3,
+    "unique_pairs": 30,
+    "unique_triples": 30,
+    "unique_main_coordinates": 14,
+    "mean_pairwise_line_overlap": 0.333333,
+    "max_pairwise_line_overlap": 1
+  }
+}
