@@ -1,0 +1,43 @@
+experiment_id: E0038
+origin: Director-supplied ChatGPT DPDM assignment, ten rounded aggregate results
+roles: [independent_reproducer, quantitative_tester, adversarial_statistician]
+stages: [full_support_probability, candidate_funnel, coalition_assembly, portfolio_optimization]
+architecture_status: experimental
+authority_requested: none
+source_revision: 7489a55e1f084f8363840d25b3d8f921545d0f3d
+datasets: [data/draw_history.jsonl, data/powerball_xtra_history.jsonl]
+cutoff: "2026-11-27"
+earliest_date: "2026-06-02"
+games_fit_separately: true
+target: unordered five-number line from 1 through 50
+training: expanding prefix, initial eight draws
+discovery_targets: [9, 36]
+later_historical_targets: [37, 52]
+untouched_prospective_targets: 0
+methods_and_falsification: hypothesis.md
+controls: [uniform, static, frequency_adjusted, rare, unseen8, undirected, boundary, rewired, chronological_permutation]
+sensitivity:
+  max_offsets: [1, 2, 3]
+  activation: [1, 3, 8, unrestricted]
+  pseudomass: [25, 100, 400]
+  selection: none
+primary_endpoint: paired exact-line natural log loss minus uniform
+secondary_endpoints: [marginal_brier, K13_hits, catastrophe, containment, rescue, displacement, line_midrank, budget_same_line_matches]
+targets_per_game: 44
+budget_per_target: {Main: 3, XTRA: 2}
+analysis_seed: 20261129
+xtra_seed_offset: 100000
+chronology_permutations: 999
+graph_replicates: 31
+chronology_family: 10 tests across both games with Holm adjustment
+block_bootstrap: {block_length: 4, replicates: 2000}
+post_replay_diagnostics:
+  source_boundary_reconciliation: boundary_audit.py
+  exact_marginal_unary_projection: boundary_audit.py
+  influence_and_factor_contrasts: diagnostics.py
+  expanded_family: 12 chronology tests and 392 fixed-horizon uniform likelihood comparisons including duplicated fields
+reproduction_commands:
+  - python experiments/E0038/reproduce.py all
+  - python experiments/E0038/boundary_audit.py
+  - python experiments/E0038/diagnostics.py
+  - python -m unittest discover -s experiments/E0038 -p test_reproduction.py -v

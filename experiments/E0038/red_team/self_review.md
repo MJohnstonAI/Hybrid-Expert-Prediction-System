@@ -1,0 +1,16 @@
+# Originating researcher's adversarial checks
+
+This is an internal self-review. Independent ChatGPT review is pending.
+
+| Challenge | Check performed | Interpretation |
+|---|---|---|
+| Can source mass grow with the number of transformed pairs? | Split each source weight among distinct legal destinations. Analytically normalize over uniform completions. Independently enumerate a mixed singleton/pair/triplet field on all 2,118,760 five-sets and compare numerical marginals. | Uniform recovery, positivity and sum of inclusions equal to five pass. Empty-neighbour conventions have separate exposure. |
+| Is the winning line consulted during generation? | Field construction accepts only prefix draws. E0030 receives prior rows and prior component log weights. Basket selection and greedy portfolio search have no target argument. Target indices enter only in score calculations and subsequent learning. | Every scored forecast is a historical prefix reconstruction. Original pre-draw timestamp evidence is unavailable. |
+| Do endpoints alone explain the gain? | Double-edge switches preserve exact weighted degree and reject loops. A second ablation fits the maximum-entropy legal-five distribution with the same 50 marginal inclusion rates. Test its moments with the original E0030 elementary-polynomial implementation. | Source degrees and target field marginals answer distinct questions. Sparse graphs limit rewiring power. |
+| Is one spectacular outcome carrying the result? | Compare discovery/later windows and remove the best individual target for selected models. | Main triplet deformation reverses sign on removal. XTRA translation retains a negative mean. |
+| Can ties, exposure or basket leakage inflate the result? | Midrank percentiles across the full legal universe. All eligible K13 lines enumerated. Check every archived slate and its individual matches, K13 membership, overlap and exact 3/2 budgets. | The observed Main complete containment did not deliver four same-line hits. Conditional rank denominators are too small for a stage-promotion claim. |
+| Could the apparently best field arise under a null? | Whole-draw chronology permutations, block uncertainty, original and expanded multiplicity families, exact expected random-K13 exposure. | Chronology tests do not survive correction. Historical method choices and dependencies limit interpretation. |
+
+**Validation record.** Main ledger and manifest passed at 52 rows. Stationarity advisory, 100,000-trial seeded null simulation and structural controls ran. The general structural-null CLI applies Main's ID sequence and rejects XTRA source ID 1725 as its first row. The XTRA namespace was validated on its own terms, then the same structural-null functions ran directly on XTRA draw 1776. Both game namespaces retain their original source identifiers.
+
+All five E0038 tests passed. A second full two-game replay reproduced the original result and scorecard files byte-for-byte in the same environment. The repository suite ran 69 tests, with 68 passes and one existing E0035 failure. Its full-replay test reads the November ledger and asserts a historical September 11 cutoff. The historical E0035 files and canonical ledgers are outside E0038's change set.
