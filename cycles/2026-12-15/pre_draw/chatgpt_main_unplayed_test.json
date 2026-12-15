@@ -1,0 +1,131 @@
+{
+  "game": "Main",
+  "target_draw_date": "2026-12-15",
+  "status": "unplayed_research_holdout_lines",
+  "selection": "Ranks 11–20 of the original frozen independent slate, not a statistical holdout of draw outcomes. No human bias included. Ranks 1–10 delivered separately. No new lines or altered rankings.",
+  "parent_commit": "f6957d4fbee4af30f730eabae9def2b6292c749a",
+  "parent_blob": "0493f24dd11b5d3a7c44439cdf4cdb5ca9d6a554",
+  "source_through": "2026-12-11",
+  "slates": [
+    {
+      "rank": 11,
+      "main": [
+        4,
+        22,
+        30,
+        38,
+        49
+      ],
+      "powerball": 15,
+      "hlr": "LLLLR"
+    },
+    {
+      "rank": 12,
+      "main": [
+        15,
+        25,
+        26,
+        46,
+        49
+      ],
+      "powerball": 1,
+      "hlr": "LLLRR"
+    },
+    {
+      "rank": 13,
+      "main": [
+        10,
+        15,
+        21,
+        22,
+        49
+      ],
+      "powerball": 14,
+      "hlr": "LLLLR"
+    },
+    {
+      "rank": 14,
+      "main": [
+        10,
+        12,
+        21,
+        26,
+        46
+      ],
+      "powerball": 13,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 15,
+      "main": [
+        4,
+        14,
+        26,
+        38,
+        46
+      ],
+      "powerball": 10,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 16,
+      "main": [
+        12,
+        15,
+        22,
+        38,
+        46
+      ],
+      "powerball": 4,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 17,
+      "main": [
+        10,
+        12,
+        14,
+        30,
+        38
+      ],
+      "powerball": 12,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 18,
+      "main": [
+        10,
+        22,
+        25,
+        26,
+        38
+      ],
+      "powerball": 2,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 19,
+      "main": [
+        4,
+        10,
+        14,
+        25,
+        49
+      ],
+      "powerball": 8,
+      "hlr": "LLLLR"
+    },
+    {
+      "rank": 20,
+      "main": [
+        4,
+        10,
+        15,
+        30,
+        46
+      ],
+      "powerball": 5,
+      "hlr": "LLLLL"
+    }
+  ]
+}
