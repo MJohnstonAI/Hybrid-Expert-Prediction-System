@@ -1,0 +1,343 @@
+{
+  "game": "Main",
+  "target_draw_date": "2026-12-15",
+  "target_draw_id": 57,
+  "status": "same_day_pre_draw_paper_research_only",
+  "evidence_classification": "INSUFFICIENT_EVIDENCE",
+  "source_revision": "63241b9d5dabfd70da24c1e19e7ccdfe09079331",
+  "source_ledger_blob": "f5b5da5ac3111ce58bf6f83bf1f4f8ec5003b7da",
+  "source_through": "2026-12-11",
+  "source_rows": 56,
+  "source_latest": {
+    "main_numbers": [
+      25,
+      26,
+      38,
+      46,
+      49
+    ],
+    "powerball": 10
+  },
+  "method": "E0042 adaptive recency discount, exact Python seeded tie priority 20260961; E0044 packing, assign marginal ranks to descending template degree, stable ties; rank lines by own-field exact-main-line mass; PB uniform control seeded Random(20261215).sample(range(1,17),16) then repeat first 4. No HLR hard filter or human bias.",
+  "historical_comparators": {
+    "targets": 51,
+    "adaptive": {
+      "hits": 78,
+      "loss_delta_nats": -0.008212738452374075
+    },
+    "E0039": {
+      "hits": 79,
+      "loss_delta_nats": -0.000980990019123616
+    },
+    "RECENT5": {
+      "hits": 65,
+      "loss_delta_nats": -0.003554496813334433
+    },
+    "seeded_uniform": {
+      "hits": 81,
+      "loss_delta_nats": 0
+    }
+  },
+  "adaptive_tilt_share": 0.6057292820171222,
+  "k13": [
+    4,
+    10,
+    12,
+    14,
+    15,
+    21,
+    22,
+    25,
+    26,
+    30,
+    38,
+    46,
+    49
+  ],
+  "k14": [
+    4,
+    10,
+    11,
+    12,
+    14,
+    15,
+    21,
+    22,
+    25,
+    26,
+    30,
+    38,
+    46,
+    49
+  ],
+  "anchor_main": 21,
+  "anchor_main_marginal": 0.1112419,
+  "hlr_modal": "LLLLL",
+  "hlr_modal_model": 0.65533684,
+  "hlr_modal_null": 0.65608186,
+  "hlr_slot_L": [
+    0.9694239,
+    0.8293703,
+    0.9002596,
+    0.9261743,
+    0.8020671
+  ],
+  "coverage": {
+    "full_space_states": 4520,
+    "null_four_plus": 0.002133323264550964,
+    "model_four_plus": 0.0027506408633465184,
+    "null_exact_main": 0.00000943948347146444,
+    "model_exact_main": 0.000013083323231077073,
+    "model_k14_four_plus": 0.022259556200956328,
+    "model_k14_five": 0.001265848729247291
+  },
+  "limitations": [
+    "No validated predictive edge or production promotion. E0042 previous registered freeze reproduced for three arms, but this is a separate same-day paper slate, not eligible as E0039/E0042 pre-date registered shadow.",
+    "E0044 geometry is certified, not weighted optimal under adaptive mixture.",
+    "Ledger method and machine unknown for latest draw; no equipment inference.",
+    "No new full regression run. Existing legacy E0035 test remains outstanding.",
+    "No XTRA slate. No hard HLR prune or PB predictive authority. User's HLR and anchor preference not supplied."
+  ],
+  "slates": [
+    {
+      "rank": 1,
+      "main": [
+        12,
+        14,
+        22,
+        26,
+        49
+      ],
+      "powerball": 12,
+      "hlr": "LLLLR"
+    },
+    {
+      "rank": 2,
+      "main": [
+        12,
+        21,
+        25,
+        38,
+        49
+      ],
+      "powerball": 2,
+      "hlr": "LLLLR"
+    },
+    {
+      "rank": 3,
+      "main": [
+        14,
+        21,
+        30,
+        46,
+        49
+      ],
+      "powerball": 8,
+      "hlr": "LLLRR"
+    },
+    {
+      "rank": 4,
+      "main": [
+        4,
+        12,
+        14,
+        15,
+        21
+      ],
+      "powerball": 5,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 5,
+      "main": [
+        4,
+        21,
+        22,
+        25,
+        46
+      ],
+      "powerball": 9,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 6,
+      "main": [
+        15,
+        21,
+        26,
+        30,
+        38
+      ],
+      "powerball": 16,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 7,
+      "main": [
+        4,
+        12,
+        25,
+        26,
+        30
+      ],
+      "powerball": 6,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 8,
+      "main": [
+        14,
+        15,
+        22,
+        25,
+        30
+      ],
+      "powerball": 11,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 9,
+      "main": [
+        11,
+        12,
+        21,
+        22,
+        30
+      ],
+      "powerball": 3,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 10,
+      "main": [
+        11,
+        14,
+        21,
+        25,
+        26
+      ],
+      "powerball": 7,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 11,
+      "main": [
+        4,
+        22,
+        30,
+        38,
+        49
+      ],
+      "powerball": 15,
+      "hlr": "LLLLR"
+    },
+    {
+      "rank": 12,
+      "main": [
+        15,
+        25,
+        26,
+        46,
+        49
+      ],
+      "powerball": 1,
+      "hlr": "LLLRR"
+    },
+    {
+      "rank": 13,
+      "main": [
+        10,
+        15,
+        21,
+        22,
+        49
+      ],
+      "powerball": 14,
+      "hlr": "LLLLR"
+    },
+    {
+      "rank": 14,
+      "main": [
+        10,
+        12,
+        21,
+        26,
+        46
+      ],
+      "powerball": 13,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 15,
+      "main": [
+        4,
+        14,
+        26,
+        38,
+        46
+      ],
+      "powerball": 10,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 16,
+      "main": [
+        12,
+        15,
+        22,
+        38,
+        46
+      ],
+      "powerball": 4,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 17,
+      "main": [
+        10,
+        12,
+        14,
+        30,
+        38
+      ],
+      "powerball": 12,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 18,
+      "main": [
+        10,
+        22,
+        25,
+        26,
+        38
+      ],
+      "powerball": 2,
+      "hlr": "LLLLL"
+    },
+    {
+      "rank": 19,
+      "main": [
+        4,
+        10,
+        14,
+        25,
+        49
+      ],
+      "powerball": 8,
+      "hlr": "LLLLR"
+    },
+    {
+      "rank": 20,
+      "main": [
+        4,
+        10,
+        15,
+        30,
+        46
+      ],
+      "powerball": 5,
+      "hlr": "LLLLL"
+    }
+  ]
+}
