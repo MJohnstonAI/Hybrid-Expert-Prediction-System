@@ -178,6 +178,45 @@ class TestFittingAndIntegrity(unittest.TestCase):
         self.assertAlmostEqual(float(np.dot(np.arange(6), law)), 1 + 2 * 2 / 4, places=12)
 
 
+class TestProspective(unittest.TestCase):
+    def test_freeze_path_reproduces_walkforward_row57(self):
+        import prospective as pr
+        rows = pr.load_rows("main")[:57]
+        X = pr.indicator(rows)
+        theta, weights = pr.predictive_for_next(X[:56])
+        lr = pr.mixture_logprob(theta, weights["F3"], X[56]) + core.LOG_N_LINES
+        card = [json.loads(l) for l in (Path(__file__).resolve().parent / "main_scorecard.jsonl")
+                .read_text(encoding="utf-8").splitlines() if l.strip()]
+        rec = [r for r in card if r["row"] == 57][0]
+        self.assertAlmostEqual(lr, -rec["arms"]["F3"]["loss_delta"], places=8)
+
+    def test_freeze_score_roundtrip_and_guards(self):
+        import prospective as pr
+        rng = np.random.default_rng(31)
+        X = core.sample_uniform_lines(21, rng)
+        dates = [f"2026-07-{d:02d}" for d in range(1, 22)]
+        rows = [{"draw_date": d, "main_numbers": [int(i) + 1 for i in np.flatnonzero(x)]} for d, x in zip(dates, X)]
+        content = pr.build_freeze("2026-07-21", {"main": rows[:20]})
+        with self.assertRaises(ValueError):
+            pr.build_freeze("2026-07-20", {"main": rows[:20]})  # ledger already holds the target date
+        entries = pr.score_entries(content, {"main": rows}, [])
+        self.assertEqual([e["formulation"] for e in entries], ["F1", "F2", "F3"])
+        theta, w = pr.predictive_for_next(X[:20])
+        self.assertAlmostEqual(entries[2]["log_ratio_vs_uniform"],
+                               pr.mixture_logprob(theta, w["F3"], X[20]) + core.LOG_N_LINES, places=10)
+        self.assertAlmostEqual(entries[2]["cumulative_log_e"], entries[2]["log_ratio_vs_uniform"], places=12)
+        with self.assertRaises(ValueError):
+            pr.score_entries(content, {"main": rows}, entries)  # double scoring
+        bad = [dict(r) for r in rows]
+        bad[3] = {"draw_date": bad[3]["draw_date"], "main_numbers": [1, 2, 3, 4, 5]}
+        with self.assertRaises(ValueError):
+            pr.score_entries(content, {"main": bad}, [])  # prefix altered after freeze
+        tampered = json.loads(json.dumps(content))
+        tampered["lanes"]["main"]["weights"]["F3"][0] = 0.99
+        with self.assertRaises(ValueError):
+            pr.score_entries(tampered, {"main": rows}, [])  # artifact altered after freeze
+
+
 class TestCanonicalData(unittest.TestCase):
     def test_ledgers_active_era_and_legal(self):
         for name in ("draw_history.jsonl", "powerball_xtra_history.jsonl"):
