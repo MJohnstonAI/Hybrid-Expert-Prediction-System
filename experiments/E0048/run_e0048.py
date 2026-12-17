@@ -275,7 +275,8 @@ def summarise_arm(recs, arm, imported=None):
                 "H_distribution_realized": hd.tolist(), "catastrophic_le1_realized": int(hd[:2].sum()),
                 "three_plus_realized": int(hd[3:].sum()), "four_plus_realized": int(hd[4:].sum()),
                 "five_realized": int(hd[5]), "loss": block_boot(loss), "log_e": float(-loss.sum()),
-                "e_value": float(np.exp(-loss.sum())), "exact_T1_p_neutral": null_p(neutral.sum()),
+                "e_value": float(np.exp(-loss.sum())), "running_max_e": float(np.exp(np.cumsum(-loss).max())),
+                "exact_T1_p_neutral": null_p(neutral.sum()),
                 "exact_T1_p_realized": null_p(hits.sum())}
     A = [r["arms"][arm] for r in recs]
     hits = np.array([a["hits"] for a in A])
@@ -292,6 +293,7 @@ def summarise_arm(recs, arm, imported=None):
            "four_plus_realized": int(hd[4:].sum()), "four_plus_neutral": float(laws[:, 4:].sum()),
            "five_realized": int(hd[5]), "five_neutral": float(laws[:, 5].sum()),
            "loss": block_boot(loss), "log_e": float(-loss.sum()), "e_value": float(np.exp(-loss.sum())),
+           "running_max_e": float(np.exp(np.cumsum(-loss).max())),
            "brier": block_boot([a["brier_delta"] for a in A]),
            "self_implied_E_hits": float(sum(a["implied"]["E_H"] for a in A)),
            "self_implied_4plus_draws": float(sum(a["implied"]["P4plus"] for a in A)),
