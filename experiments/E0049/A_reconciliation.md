@@ -16,7 +16,7 @@
 | F3 primary | 4.450264716e-7 | 14.62513207 | 0.94290429 | 0/5 |
 | Uniform | 4.719741736e-7 | 14.56634157 | 1 | 1.3 expected |
 
-Each component has law exp(sum of selected tilts) divided by the degree-five elementary symmetric polynomial of exp(tilts). Sum probabilities with stored weights before taking logs. Components.csv (lowercase filename) gives all 20 normalizers, losses, ratios and mixture weights. Verified 150 marginals at stored precision, family masses, tie membership and seed 48058, expected hits and four-plus mass. No E0048 boards existed. The distinct 7/7/6 paper slate had 0/20 four-plus, 0/20 exact five and 0/20 joint four-plus with PB. It cannot be attributed to F3.
+Each component has law exp(sum of selected tilts) divided by the degree-five elementary symmetric polynomial of exp(tilts). Sum probabilities with stored weights before taking logs. components.csv gives all 20 normalizers, losses, ratios and mixture weights. Verified 150 marginals at stored precision, family masses, tie membership and seed 48058, expected hits and four-plus mass. No E0048 boards existed. The distinct 7/7/6 paper slate had 0/20 four-plus, 0/20 exact five and 0/20 joint four-plus with PB. It cannot be attributed to F3.
 
 ## Independent reproduction
 

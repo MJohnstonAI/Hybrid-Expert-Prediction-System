@@ -1,6 +1,6 @@
 """Planning tables. Hypothetical fresh targets, one-sided 5%, 80% power."""
 import numpy as np, math, itertools, collections
-from scipy.stats import binom,norm,hypergeom
+from scipy.stats import binom,norm,nbinom
 from scipy.special import rel_entr,softmax
 from scipy.optimize import brentq
 from scipy.signal import fftconvolve
@@ -27,12 +27,14 @@ def critical(q,a):
 def tilt(q,b):return softmax(np.log(q)+b*h)
 def need(q,p):
     if p<=q:return None
-    # direct vectorised scan avoids false monotonicity assumptions at discrete critical changes
-    for i in range(1,500001,5000):
-        x=np.arange(i,i+5000);cut=binom.isf(.05,x,q)
-        valid=x[binom.sf(cut,x,p)>=.8]
-        if len(valid):return valid[0]
-    return '>500000'
+    # Earliest n for each possible rejection count k. Power increases with n
+    # at fixed k, as does the size, so a failed size check discards that k.
+    for k in range(1,100001):
+        n=k+int(nbinom.ppf(.8,k,p))
+        if binom.sf(k-1,n,q)<=.05:
+            assert binom.sf(k-1,n,p)>=.8 and binom.sf(k-1,n-1,p)<.8
+            return n
+    raise ValueError("increase the search range")
 def tables():
     events={'one_label':.1,'pair':C(5,2)/C(50,2),'triple':C(5,3)/C(50,3)}
     info=[];joint=[]
