@@ -147,4 +147,5 @@ int main(int argc,char** argv){
     ofstream out("runs"+to_string(mode)+".csv");
     out<<"pair,endpoint,reset,oracle,best,first,first_delta,top,recovered,active\n"<<setprecision(15);
     for(auto v:rec)out<<v.pair<<","<<v.endpoint<<","<<v.reset<<","<<v.oracle<<","<<v.best<<","<<v.first<<","<<v.first_delta<<","<<v.top+1<<","<<v.recovered<<","<<v.active<<"\n";
+    return 0;
 }

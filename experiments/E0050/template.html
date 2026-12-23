@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEPS Main • Shape and position explorer</title>
+<style>
+:root{--ink:#122f45;--sea:#076e67;--fog:#ecf2f5;--sand:#ffd078;--dark:#0c293f}
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:#edf2f4;margin:0}main{max-width:1100px;margin:auto;padding:22px}header{background:var(--dark);color:white;padding:24px 28px;border-radius:16px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(26px,4vw,40px);line-height:1.15;letter-spacing:-1px}header p{color:#d6e6eb;max-width:780px}small,.note{font-size:13px;color:#48677a}header small,.eyebrow{font-size:12px;letter-spacing:1.4px;font-weight:730;text-transform:uppercase;display:block;color:#80decc;margin-bottom:9px}.eyebrow{color:var(--sea)}h2{font-size:21px;letter-spacing:-.5px;line-height:1.25}h3{font-size:16px}section,.card{background:white;border:1px solid #dbe4e9;padding:19px;border-radius:14px;min-width:0}section{margin:15px 0}.col{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}.line{display:flex;gap:7px;align-items:center;flex-wrap:wrap}nav{margin-top:12px}button,select{cursor:pointer;background:white;color:var(--ink);border:1px solid #b6c8d2;border-radius:7px;font:inherit;padding:8px 10px;max-width:100%}button:hover,select:hover{border-color:var(--sea)}button.on{background:var(--sea);border-color:var(--sea);color:white}button:disabled{opacity:.43;cursor:auto}label{font-size:13px;font-weight:680;display:block;margin:12px 0 5px}#witness,#shape{width:100%}.score{margin-top:12px;background:#edf6f5;border-radius:9px;padding:13px;font-size:14px}.score b{color:var(--sea)}.controls{margin:16px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:15px}.tiles button{padding:8px 4px;font-size:13px;font-weight:bold}.pic{display:grid;gap:2px;width:56px;height:56px;margin:4px auto 7px}.pic i{border-radius:3px;background:#e6ecef}.pic i.a{background:#079387}.pic i.b{background:var(--sand)}.tiles .on i.a{background:#3de1c3}.tiles .on i{background:#487e80}.row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+table{width:100%;border-spacing:4px;text-align:center;font-variant-numeric:tabular-nums;table-layout:fixed}th{font-size:13px;color:#52697b}th:first-child{width:23%}td{font-size:17px;border-radius:6px;padding:10px 2px;background:var(--fog);color:#587083}td.a,.a{background:var(--sea);color:#fff;font-weight:680}td.b,.b{background:var(--sand);color:#0a2f44;font-weight:680}td.hit{box-shadow:inset 0 0 0 3px #173952}td.alt{background:#d9e6f9;color:#243e7c;font-weight:bold}.key span{padding:4px 7px;font-size:12px;border-radius:6px}.key{margin:9px 0 14px}.reveal{color:#114034;margin:12px 0;background:#f2f6f8;padding:12px;border-left:4px solid var(--sea);font-size:14px}.legend{font-size:13px;color:#52697b;margin:9px 0}.metric{font-size:21px;font-weight:bold;color:var(--sea)}#dates{font-weight:600}.footer{margin:16px 0;font-size:13px}#result{font-size:14px}summary{font-weight:bold;cursor:pointer}
+@media(max-width:760px){main{padding:10px}.col{grid-template-columns:1fr}header,section,.card{padding:15px}button,select{padding:7px;font-size:14px}th{font-size:12px}td{font-size:16px}.tiles{gap:5px;grid-template-columns:repeat(auto-fill,minmax(61px,1fr))}.pic{height:44px;width:44px}}
+</style>
+<main><header><small>HEPS &nbsp; / &nbsp; South African PowerBall Main &nbsp; / &nbsp; E0050</small>
+<h1>Which patterns preceded a win?</h1>
+<p>Explore the marks, the missing cells and the misses. The model learned across 52 pattern types and scored below uniform over 50 earlier draws. The 22 December example inspired this study and is separate.</p></header>
+<section><span class="eyebrow">Quick examples</span><div class="line">
+<button id="july">32 ↔ 40 · July</button><button id="sept">43 ↔ 38 · September</button><button id="miss">41 · missed swap</button><button id="diamond">Two diamonds</button><button id="longL">Long L</button><button id="tee">T shape</button><button id="diag">Diagonal</button></div>
+<nav class="line"><button id="m0">52 patterns</button><button id="m1">L, T and diagonal</button><button id="m2">Position swaps</button></nav></section>
+<div class="col">
+<div class="card"><span class="eyebrow">01 · Historical test</span>
+<div class="line"><button id="prev" aria-label="Previous draw">←</button><select id="dates" aria-label="Target date"></select><button id="next" aria-label="Next draw">→</button></div>
+<label for="shape">Rule</label><select id="shape"></select><div class="score" id="description"></div>
+<label for="witness">Historical example</label><select id="witness"></select>
+<div class="legend" id="prior"></div><button id="toggle">Hide result</button><div id="result" class="reveal"></div>
+</div>
+<div class="card"><span class="eyebrow">02 · Sorted historical cells</span><h2 id="title"></h2>
+<div class="key line" id="key"></div><div id="grid"></div><div class="legend" id="explain"></div><div id="extra" class="score"></div></div>
+</div>
+<section id="catalog"><div class="row"><h2>Pattern library</h2><small>Choose any tile to explore all orientations.</small></div>
+<p class="note" id="catnote"></p><div id="tiles" class="tiles"></div></section>
+<section><details><summary>How the comparisons work</summary><p>Each of the 50 earlier outcomes uses previous rows only, starting on 30 June. No held-out validation is claimed. The two prior draws mark all earlier occurrences. Rotations, reflections and repeated appearances count once for each distinct candidate or pair per rule per date. In the historical grid, only one placement per candidate or pair is displayed. All possible outcomes contribute to the probability score.</p>
+<p>For the main study the green and yellow roles define a particular pattern. In the L, T and diagonal section all placements of the stated number of missing cells count. Expected completions condition on how many winning numbers came from outside the marked set. The 3×3 catalogue includes long L and T shapes. Short L shapes and four-cell diagonals were checked separately.</p>
+<p>The swap check uses ascending ranks. A and B begin in two different columns in two successive draws. One reappears in the other's earlier column. The proposed cell is the other number at the opposite rank in the target row. Tight means four successive dates. Historical allows a gap before the first return. Sorted-rank opportunities have unequal probabilities. These comparisons were added after the main analysis.</p>
+<p>Two successful exposures are highlighted as illustrations. Across the 14 supplementary comparisons, 2,416 of 4,999 random histories produced at least as large a maximum score as the tight swap observed. No predictive use is justified.</p></details></section>
+<div class="footer">23 December 2026 · Retrospective diagnostics · No forecasts or paper boards · Offline report</div></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),D=data.draws,H=D.map(o=>o.row),short=t=>new Date(D[t].date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}),fmt=x=>('0'+x).slice(-2);
+const option=(x,s)=>'<option value="'+x+'">'+s+'</option>',line=a=>a.map(fmt).join(' · ');
+const label={L3:'Three-cell L',L4:'Long L',T4:'T shape',D3:'Three-cell diagonal',D4:'Four-cell diagonal'};
+let mode=2,t=9,index=0,rev=true,items=[],rows=[],sel=0;
+function library(m){return m===0?data.types:m===1?data.forms:[{id:'tight'},{id:'historical'}]}
+function describe(m,o){
+ if(!m)return o.id+(o.id==='M51'?' · Diamond':o.id==='M19'?' · Highest final weight':'')+'   /   '+o.stencils.length+' orientations';
+ if(m===1)return label[o.id.split(' ')[0]]+' · '+o.missing+' missing';
+ return o.id==='tight'?'Four successive draws':'Earlier pair, gap allowed';
+}
+function find(m,t,o){
+ if(m===2){
+  const a=new Map();
+  for(const v of data.swaps)if(v.target===D[t].date&&v.rule===o.id){
+   const key=v.proposed+'-'+v.slot;
+   if(!a.has(key))a.set(key,{v,values:[+v.proposed],hit:+v.exact===1,text:fmt(v.proposed)+' in S'+v.slot+' · from '+short(D.findIndex(x=>x.date===v.first_date))})
+  }
+  return Array.from(a.values());
+ }
+ const lit=new Set([...H[t-1],...H[t-2]]),a=new Map();
+ for(const s of o.stencils){
+  const height=Math.max(...s.map(p=>p[0])),width=Math.max(...s.map(p=>p[1]));
+  for(let i=0;i<t-2-height;i++)for(let j=0;j<5-width;j++){
+   const cells=s.map(([x,y,k])=>[i+x,j+y,k,H[i+x][j+y]]);
+   if(new Set(cells.map(p=>p[3])).size!==s.length)continue;
+   if(m===0&&cells.some(p=>lit.has(p[3])!==!!p[2]))continue;
+   let vals=cells.map(p=>p[3]).filter(x=>!lit.has(x)).sort((a,b)=>a-b);
+   if(vals.length!==(o.missing||2))continue;
+   const key=line(vals);
+   if(!a.has(key))a.set(key,{cells,values:vals,hit:vals.every(v=>H[t].includes(v)),text:key+'   /   '+short(i)+' – '+short(i+height)});
+  }
+ }
+ return Array.from(a.values()).sort((a,b)=>a.values[0]-b.values[0]||(a.values[1]||0)-(b.values[1]||0));
+}
+function tile(o){
+ const a=o.stencils[0],n=Math.max(3,...a.map(p=>1+Math.max(p[0],p[1]))),s=new Map(a.map(p=>[p[0]*n+p[1],p[2]]));
+ return '<div class="pic" style="grid-template-columns:repeat('+n+',1fr)">'+Array.from({length:n*n},(_,i)=>'<i class="'+(s.has(i)?(s.get(i)||mode===1?'a':'b'):'')+'"></i>').join('')+'</div>'+o.id;
+}
+function load(m,day,k,values){
+ mode=m;t=day;index=k;items=library(m);const o=items[index];
+ for(let j=0;j<3;j++)$('m'+j).className=m===j?'on':'';
+ $('dates').value=day;$('prev').disabled=t===8;$('next').disabled=t===58;
+ $('shape').innerHTML=items.map((s,i)=>option(i,describe(m,s))).join('');$('shape').value=index;
+ rows=find(m,t,o);sel=values?Math.max(0,rows.findIndex(s=>s.values.join()==values.join())):0;
+ $('witness').innerHTML=rows.length?rows.map((r,i)=>option(i,r.text)).join(''):option(0,'No candidate for this date');
+ $('witness').value=sel;$('witness').disabled=!rows.length;
+ $('catalog').hidden=mode===2;
+ if(m<2){
+  $('catnote').textContent=m===0?'Green cells are earlier matches. Gold cells must both arrive. Each tile represents every rotation and reflection.':'Green shows the footprint. Any one or two locations can be missing as indicated by the tile.';
+  $('tiles').innerHTML=items.map((s,i)=>'<button class="'+(i===index?'on':'')+'" data-id="'+i+'">'+tile(s)+'</button>').join('');
+  $('tiles').querySelectorAll('button').forEach(b=>b.onclick=()=>load(mode,t,+b.dataset.id));
+ }
+ $('description').innerHTML=m<2?'<b>Earlier 50 draws</b><br>'+o.h+' completions from '+o.flags.toLocaleString('en-US')+' opportunities. Expected '+o.e.toFixed(2)+'.'+(m===0?'<br>Final model weight '+(100*o.mass).toFixed(2)+'%.':''):'<b>Earlier 50 draws</b><br>'+(index===0?'2 of 22 exact cells. Expected 0.44. Across any slot, 2 hits vs 1.97 matched.':'18 of 723 exact cells. Expected 15.86. Across any slot, 66 hits vs 68.51 matched.');
+ $('prior').textContent=m<2?'Highlights from '+short(t-2)+' and '+short(t-1)+'. '+rows.length+' distinct opportunities.':rows.length+' distinct target cells proposed.';
+ render();
+}
+function render(){
+ const v=rows[sel];let slot=new Map(),ids=[],explain='',detail='',title='',mark=(i,j,c)=>slot.set(i+'-'+j,c);
+ const lit=new Set([...H[t-1],...H[t-2]]);
+ $('toggle').textContent=rev?'Hide result':'Reveal result';
+ $('key').innerHTML=mode<2?'<span class="a">Earlier mark</span><span class="b">Missing</span><span>Outline = winner</span>':'<span class="a">Number A</span><span class="b">Number B</span>';
+ if(!v){title='No qualifying location';explain='Try a different date or shape.'}
+ else if(mode===2){
+  let x=v.v;ids=[x.first_date,x.second_date,x.third_date,x.target].map(day=>D.findIndex(o=>o.date===day));
+  title=fmt(x.A)+' and '+fmt(x.B)+' · S'+x.rank_A+' ↔ S'+x.rank_B;
+  mark(ids[0],x.rank_A-1,'a');mark(ids[1],x.rank_B-1,'b');
+  mark(ids[2],(x.returning==='A'?x.rank_B:x.rank_A)-1,x.returning==='A'?'a':'b');
+  mark(t,x.slot-1,rev?(v.hit?(x.returning==='A'?'b':'a'):'alt'):'alt');
+  explain='The last row needs '+fmt(x.proposed)+' in S'+x.slot+' to complete the swap.'+(rev?' That cell contains '+fmt(x.actual)+'.':'');
+  detail='Each number has a different initial rank. The same two numbers could never reverse order together within sorted rows.';
+ }else{
+  let lo=Math.min(...v.cells.map(c=>c[0])),hi=Math.max(...v.cells.map(c=>c[0]));
+  for(let i=lo;i<=hi;i++)ids.push(i);
+  for(let [i,j,k,x]of v.cells)mark(i,j,lit.has(x)?'a':'b'+(rev&&H[t].includes(x)?' hit':''));
+  title=items[index].id+'   /   '+line(v.values);explain='Only the selected placement is coloured. S1 to S5 run from the lowest to highest value.';
+  let r=data.exposure[t-8];detail='Across all 52 main patterns this date offered '+r.distinct_pairs+' distinct pairs. Under uniform draws, the chance of two disjoint winning pairs in any one pattern was '+(100*r.prob).toFixed(2)+'%.';
+ }
+ $('title').textContent=title;
+ $('grid').innerHTML=ids.length?'<table><tr><th>Draw</th>'+[1,2,3,4,5].map(j=>'<th>S'+j+'</th>').join('')+'</tr>'+ids.map(i=>'<tr><th>'+short(i)+'</th>'+H[i].map((x,j)=>'<td class="'+(slot.get(i+'-'+j)||'')+'">'+(i===t&&!rev?'?':fmt(x))+'</td>').join('')+'</tr>').join('')+'</table>':'';
+ $('explain').textContent=explain;$('extra').textContent=detail;$('extra').hidden=!detail;
+ $('result').innerHTML=rev?'<b>'+short(t)+'   /   '+line(H[t])+'</b><br>'+rows.filter(r=>r.hit).length+' of '+rows.length+' opportunities completed.'+(v?' Selected example '+(v.hit?'hit.':'missed.'):'')+(t===58?'<br>Discovery example. Excluded from scoring.':''):'Outcome hidden for inspection. All dates are historical.';
+}
+$('dates').innerHTML=D.slice(8).map((s,i)=>option(i+8,short(i+8)+' 2026'+(i===50?' · discovery':''))).join('');
+$('dates').onchange=e=>load(mode,+e.target.value,index);$('shape').onchange=e=>load(mode,t,+e.target.value);
+$('witness').onchange=e=>{sel=+e.target.value;render()};$('toggle').onclick=()=>{rev=!rev;render()};
+$('prev').onclick=()=>load(mode,t-1,index);$('next').onclick=()=>load(mode,t+1,index);
+for(let i=0;i<3;i++)$('m'+i).onclick=()=>load(i,t,i===0?50:0);
+$('july').onclick=()=>load(2,9,0,[32]);$('sept').onclick=()=>load(2,D.findIndex(z=>z.date==='2026-09-29'),0,[43]);
+$('miss').onclick=()=>load(2,58,0);$('diamond').onclick=()=>load(0,58,50,[30,48]);
+$('longL').onclick=()=>load(1,58,3,[21,30]);$('tee').onclick=()=>load(1,58,5,[9,21]);$('diag').onclick=()=>load(1,58,6,[30]);$('july').onclick();
+</script></html>
