@@ -24,6 +24,7 @@ Current notable intake:
 
 - `contributions/apodex_2026-09-02/` — Apodex HEPS architecture/acquisition research, source implementation, and ChatGPT red-team decomposition.
 - [Astra Codex contribution, 2026-09-07](contributions/Astra_codex_2026-09-07/README.md) — optimal fixed-K13 objectives, exact legal-line inference and basket evaluation by dynamic programming, global-search limits, and reproducible synthetic verification; no predictive promotion.
+- [HEPS Main geometry and candidate acquisition, 20 December 2026](contributions/chatgpt_2026-12-20_main_geometry/README.md) — pattern checks, historical cluster maps, geometric convergence, matched comparisons and interaction tests. Experimental diagnostics only. No acquisition or pruning authority.
 
 ## reviews/
 

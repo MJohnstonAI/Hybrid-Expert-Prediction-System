@@ -1,0 +1,15 @@
+Frame {'active': 35, 'pairs': 64, 'shapes': 64, 'hits': 1, 'exp': 0.5205832656837018, 'gain': 0.17730741192627789}
+15 Dec {'date': '2026-12-15', 'rule': 'Frame', 'shapes': 2, 'pairs': 2, 'covered_states': 34546, 'q': 0.01630481980026053, 'completed_pairs': 1, 'hit': 1, 'gain': 0.6769738569120567}
+without 0 0.5042784458834413 -0.49966644498577883
+Vertical {'active': 50, 'pairs': 838, 'shapes': 1034, 'hits': 10, 'exp': 6.087501179935434, 'gain': 1.2875817647549495}
+15 Dec {'date': '2026-12-15', 'rule': 'Vertical', 'shapes': 28, 'pairs': 22, 'covered_states': 339221, 'q': 0.16010355113368197, 'completed_pairs': 1, 'hit': 1, 'gain': 0.544637911207151}
+without 9 5.927397628801752 0.7429438535477986
+Diagonal {'active': 50, 'pairs': 782, 'shapes': 826, 'hits': 6, 'exp': 5.763043950235043, 'gain': -1.1896593300872922}
+15 Dec {'date': '2026-12-15', 'rule': 'Diagonal', 'shapes': 21, 'pairs': 20, 'covered_states': 317941, 'q': 0.1500599407200438, 'completed_pairs': 1, 'hit': 1, 'gain': 0.5533331171778544}
+without 5 5.612984009514999 -1.7429924472651466
+Star {'active': 48, 'pairs': 372, 'shapes': 380, 'hits': 3, 'exp': 2.842433310049274, 'gain': -0.6454938411054871}
+15 Dec {'date': '2026-12-15', 'rule': 'Star', 'shapes': 13, 'pairs': 13, 'covered_states': 212347, 'q': 0.10022229983575298, 'completed_pairs': 2, 'hit': 1, 'gain': 0.5976349304134319}
+without 2 2.7422110102135213 -1.243128771518919
+frames [{'target': '2026-12-01', 'start': '2026-10-20', 'slot': 3, 'outer': 21, 'inner1': 6, 'inner2': 5, 'hit': 0}, {'target': '2026-12-04', 'start': '2026-10-20', 'slot': 3, 'outer': 21, 'inner1': 6, 'inner2': 5, 'hit': 0}, {'target': '2026-12-04', 'start': '2026-11-13', 'slot': 1, 'outer': 7, 'inner1': 24, 'inner2': 9, 'hit': 0}, {'target': '2026-12-04', 'start': '2026-06-05', 'slot': 5, 'outer': 43, 'inner1': 48, 'inner2': 45, 'hit': 0}, {'target': '2026-12-08', 'start': '2026-10-20', 'slot': 3, 'outer': 21, 'inner1': 6, 'inner2': 5, 'hit': 0}, {'target': '2026-12-08', 'start': '2026-11-10', 'slot': 5, 'outer': 46, 'inner1': 37, 'inner2': 42, 'hit': 0}, {'target': '2026-12-08', 'start': '2026-06-05', 'slot': 5, 'outer': 43, 'inner1': 48, 'inner2': 45, 'hit': 0}, {'target': '2026-12-11', 'start': '2026-10-20', 'slot': 3, 'outer': 21, 'inner1': 6, 'inner2': 5, 'hit': 0}, {'target': '2026-12-11', 'start': '2026-11-10', 'slot': 5, 'outer': 46, 'inner1': 37, 'inner2': 42, 'hit': 0}, {'target': '2026-12-15', 'start': '2026-10-20', 'slot': 3, 'outer': 21, 'inner1': 6, 'inner2': 5, 'hit': 0}, {'target': '2026-12-15', 'start': '2026-11-10', 'slot': 5, 'outer': 46, 'inner1': 37, 'inner2': 42, 'hit': 1}, {'target': '2026-12-18', 'start': '2026-09-11', 'slot': 4, 'outer': 38, 'inner1': 27, 'inner2': 8, 'hit': 0}]
+PB [10, 10, 4] equal 5 adj 5
+[('2026-07-14', '2026-07-17', 4, 4), ('2026-09-01', '2026-09-04', 4, 10), ('2026-10-02', '2026-10-06', 10, 10)]

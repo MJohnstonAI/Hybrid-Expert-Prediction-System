@@ -1,0 +1,13 @@
+# Main only | local analysis plan, 20 December 2026
+
+Exploratory follow-up to the colour map. The full ledger and user's motivating vertical example are known. This plan is fixed before counting candidate pairs or evaluating the replay. No independent timestamp, no experiment registration, no authority or new slate.
+
+Question: when the previous two draws illuminate an old geometry, do its two missing labels arrive together in the very next draw? This makes the completed three-draw map testable. Targets 9..58, inclusive, with 8+ earlier draws. Use only earlier rows. Remove both recent reference rows from the old grid. Pool their labels. A hit of one label lights every occurrence, independent of its current slot. Sorted columns are order statistics. Eligible shapes have exactly two unlit cells with distinct values. Deduplicate unordered pairs within rule and target. A five-set completing several pairs scores one event. No thresholds selected using results.
+1. Specific user example (primary for description): four consecutive rows in one slot, same lit endpoints, both middle labels unlit and distinct.
+2. Broader vertical: four consecutive rows in one slot, any two cells lit.
+3. Diagonal: four consecutive rows with slot increment +1 or -1, no wrapping.
+4. Star: either a plus or an X with centre and four immediate neighbours (five total), three lit. Star definition is an assumption.
+
+Report distinct opportunities, any completed pair, and exact uniform event exposures by union across all legal winning five-sets. Exact five-set log loss under a simple diagnostic doubling the odds of any completion relative to uniform (normalizer 1+q for uniform event probability q). A negative total log gain means worse than uniform. No conditional independence of overlapping shapes. Also report omission of the 15 Dec example target and a uniform count reference for a single pair. No credit for retrospective selection or improvement. Whole-row order randomization, 9,999 shuffled histories with seed 20261220, rerun the complete feature construction in each. Compare numbers of targets completing any pair, inclusive upper tail plus one. Report separately, regard .0125 as the four-comparison reference only. Historical selection and dependence on earlier HEPS work remain. Do not fit weights, promote or build a slate from this diagnostic.
+
+Separate PB descriptions only. Count consecutive equal values and values differing by one in the 58-row ledger. For the latest two distinct labels in the last three PB draws, identify adjacent old hits, using the same 55 rows. No PB-to-Main information transfer. Keep replay chronology separate from original frozen forecasts.

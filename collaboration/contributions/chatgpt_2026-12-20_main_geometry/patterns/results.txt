@@ -1,0 +1,13 @@
+Discovery LDSAD 11/26
+Through 2026-12-15
+All 30 mean fraction 1.0000000 exact 30 reachable 30 avg h 226.000 4+ 0.002131172 5 0.0000094395 mean delta nats -
+LDSAD 30 mean fraction 0.1124752 exact 5 reachable 22 avg h 27.067 4+ 0.002189642 5 0.0000105599 mean delta nats 0.1949226953811333
+HLR 30 mean fraction 0.6584557 exact 19 reachable 30 avg h 149.533 4+ 0.002078956 5 0.0000084190 mean delta nats -
+VVD 30 under 20: 1 mean fraction 3.391921060746223e-05 exact 0 reachable 0 no full-period matched estimate
+Pair 30 mean fraction 0.9461007 exact 29 reachable 30 avg h 218.667 4+ 0.002181047 5 0.0000096561 mean delta nats -
+Through 2026-12-18
+All 31 mean fraction 1.0000000 exact 31 reachable 31 avg h 226.000 4+ 0.002131172 5 0.0000094395 mean delta nats -
+LDSAD 31 mean fraction 0.1113012 exact 5 reachable 23 avg h 26.484 4+ 0.002155012 5 0.0000102193 mean delta nats 0.2038256447163822
+HLR 31 mean fraction 0.6592703 exact 20 reachable 31 avg h 150.645 4+ 0.002093741 5 0.0000085928 mean delta nats -
+VVD 31 under 20: 1 mean fraction 3.428663996409342e-05 exact 0 reachable 0 no full-period matched estimate
+Pair 31 mean fraction 0.9472453 exact 30 reachable 31 avg h 218.613 4+ 0.002177940 5 0.0000096549 mean delta nats -

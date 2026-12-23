@@ -1,0 +1,6 @@
+[{'event': 'G5', 'alpha': 0.025, 'need_nats': 2.4557647013498194, 'per_draw_cap': 0.008657743707281732, 'KL_cap50': 0.4328871853640866, 'power_cap50': 0.27062406279300333, 'necessary_draws_80': 284, 'traceKL': 0.01075957139009097}, {'event': 'G2', 'alpha': 0.025, 'need_nats': 2.4557647013498194, 'per_draw_cap': 0.015014156684943793, 'KL_cap50': 0.7507078342471897, 'power_cap50': 0.37914908684854853, 'necessary_draws_80': 164, 'traceKL': 0.5178684453557711}]
+Largest KL from 5,000 tables 0.014936157130364218 per-table cap 0.015014156684943793
+PASS 171 feature distributions vs integer dynamic programming and all target indices, linked labels, and residuals
+PASS all 100 transitions from main effects to interaction: margins, odds shift and likelihood increments
+PASS independent direct count 2026-11-20 11931 1848
+PASS independent direct count 2026-12-15 5377 1159

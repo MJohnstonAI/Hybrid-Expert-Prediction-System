@@ -1,0 +1,16 @@
+0-5 incidence counts [35  0 13  0  0  2] uniform expected [37.94159933  0.          9.42187553  1.77499481  0.76405209  0.09747824]
+early late 0.01045753176386188 0.0870207102267364
+explore_permuted {'randomization': 'explore_permuted', 'rule': 'AllFive', 'observed': np.int64(2), 'mean': np.float64(0.0786078607860786), 'ge': np.int64(34), 'p': np.float64(0.0035)}
+weekday {'randomization': 'weekday', 'rule': 'AllFive', 'observed': np.int64(2), 'mean': np.float64(0.08400840084008401), 'ge': np.int64(33), 'p': np.float64(0.0034)}
+positions {'randomization': 'positions', 'rule': 'AllFive', 'observed': np.int64(2), 'mean': np.float64(0.14571457145714573), 'ge': np.int64(103), 'p': np.float64(0.0104)}
+2026-11-20 [1266861       0  589487  173037   77444   11931]
+Vertical (39, 43)
+Vertical (39, 46)
+Diagonal (9, 33)
+2026-12-15 [1398755       0  556033  110308   48287    5377]
+Frame (37, 42)
+Vertical (37, 42)
+Diagonal (3, 41)
+Star (17, 37)
+Star (3, 17)
+PB historical pairs under uniform 3.5625 6.6796875 0.84375

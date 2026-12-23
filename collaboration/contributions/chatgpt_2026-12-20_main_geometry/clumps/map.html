@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HEPS • Three-draw map</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#192e42;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:24px 22px}header,nav,.line,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(24px,4vw,36px);margin:5px 0 8px;line-height:1.15;letter-spacing:-1px}h2{font-size:17px;margin:0}small,.label{font-size:11px;letter-spacing:1.3px;color:#446078;font-weight:750;text-transform:uppercase}p{margin:6px 0 12px}button,select{color:inherit;font:inherit;font-size:14px;background:#fff;border:1px solid #bdcbd6;border-radius:7px;cursor:pointer;padding:7px 11px}button:disabled{opacity:.4;cursor:default}button:hover,select:hover{border-color:#1e465b}button:focus-visible,select:focus-visible{outline:3px solid #325acf}button.active{color:white;background:#173d55;border-color:#173d55}
+#anchors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.card,section,details{background:white;border:1px solid #dce4eb;border-radius:12px;padding:14px;min-width:0}.card{border-top:4px solid var(--hue)}.card .line{justify-content:space-between;font-size:14px}.numbers{display:flex;gap:6px;margin-top:10px}.numbers button{padding:6px 0;flex:1;min-width:28px;font-weight:750;border:2px solid transparent}.numbers button.sel{border-color:#1d3146;box-shadow:0 0 0 1px #fff inset}
+.a{background:#ffd9a0;color:#60310a}.b{background:#beddfd;color:#103f70}.c{background:#97e5d2;color:#074b41}.ac{background:linear-gradient(135deg,#ffd9a0 0 50%,#97e5d2 50%);color:#182d32}.ab{background:linear-gradient(135deg,#ffd9a0 0 50%,#beddfd 50%)}.bc{background:linear-gradient(135deg,#beddfd 0 50%,#97e5d2 50%)}.abc{background:linear-gradient(135deg,#ffd9a0 0 33%,#beddfd 33% 66%,#97e5d2 66%)}
+#summary{display:flex;flex-wrap:wrap;gap:10px 32px;margin:8px 0 14px}#summary b{display:block;font-size:22px;color:#16374e}#summary span{font-size:13px;color:#456077}
+#bars{height:72px;display:flex;align-items:flex-end;gap:2px;background:repeating-linear-gradient(to top,#eef2f5 0 1px,transparent 1px 20%);margin-top:14px}#bars button{flex:1;position:relative;min-width:0;padding:0;border-radius:2px 2px 0 0;border:0;background:#63849d}#bars .hot{background:#98432c}#bars .now{outline:2px solid #13344d}#bars .zero{background:#d8e1e7}
+.between{justify-content:space-between}.line span,.hint{font-size:13px;color:#476277}.hint{margin:8px 0 0}.actions{margin:16px 0 10px;gap:6px}.actions .spacer{flex:1}.scroll{max-height:62vh;overflow:auto;border:1px solid #dbe3e9;border-radius:9px;background:white}table{border-collapse:separate;border-spacing:0;text-align:center;width:100%;white-space:nowrap;font-size:14px}td,th{padding:5px 6px;border-bottom:1px solid #eaf0f4}th{font-size:12px;position:sticky;top:0;z-index:2;background:#f4f7f9;color:#3d546b}th:first-child,td:first-child{position:sticky;left:0;background:#f4f7f9;text-align:left;padding-left:12px;z-index:1;width:95px;font-size:13px}th:first-child{z-index:3}td i{display:inline-block;min-width:32px;min-height:25px;border-radius:5px;font-style:normal;line-height:25px;font-weight:750}td i.none{color:#64798a;font-weight:450}.rowhot td:first-child{box-shadow:inset 4px 0 #98432c;background:#fff0eb}.rowhot td{border-bottom-color:#e7c2b4}tr:hover td{background-color:#f1f6fa}.many{font-weight:750;color:#86391e;background:#fff4ee}.colmode td{padding:3px}.colmode td i{min-width:29px}.meta{color:#587184;font-size:12px}details{margin-top:15px}summary{cursor:pointer;font-weight:700}details p,footer{font-size:14px;max-width:910px}footer{margin:18px 0;color:#536c7f}a{color:#175578}.hide{display:none}
+@media(max-width:740px){main{padding:12px}#anchors{grid-template-columns:1fr;gap:5px}.card{display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid #dce4eb;border-left:4px solid var(--hue)}.card .line{display:block;width:88px}.card .line span{display:block;font-size:11px}.numbers{flex:1;margin:0;gap:4px}.numbers button{padding:5px 0}.actions .spacer{display:none}td,th{padding:4px 2px}td i{min-width:26px}.scroll{max-height:66vh}#summary{gap:10px 16px}#summary b{font-size:18px}.meta{display:none}th:first-child,td:first-child{width:68px;padding-left:6px}button,select{font-size:13px;padding:6px 7px}#bars{gap:1px}}
+</style></head>
+<body><main><header><div><small>HEPS &nbsp; / &nbsp; South African PowerBall Main &nbsp; / &nbsp; 2026</small><h1>Where the last three draws meet</h1></div>
+<nav><label for="date">End on</label><button id="prev" aria-label="Earlier draw">←</button><select id="date"></select><button id="next" aria-label="Later draw">→</button><button id="reset">Latest</button></nav></header>
+<div id="anchors"></div>
+<p class="hint">Select a date above to trace all five numbers, or select one number. Split colours mean it appeared in two or three reference draws. Each marked cell counts once.</p>
+<div id="summary" aria-live="polite"></div>
+<section><div class="line between"><h2>Matches in each earlier draw</h2><button id="jump">Show densest three rows</button></div>
+<div id="bars"></div><div class="line between"><span id="from"></span><span id="peak"></span><span id="to"></span></div>
+<p class="hint">Select a bar to find its row. Rust marks the earliest maximum. The chart always runs from oldest to newest.</p></section>
+<div class="actions"><button id="slots" class="active">Original five columns</button><button id="cols">One column per number</button><button id="sort">Newest first</button><div class="spacer"></div><button id="clear">All numbers</button></div>
+<div class="scroll" id="scroll"><table id="table"></table></div>
+<p class="hint">The five columns are sorted positions. In the number view, each column traces a label across time. Reference rows are excluded. Gaps are kept so adjacent rows always represent consecutive draws.</p>
+<details open><summary>How much of the pattern is surprising?</summary><div id="note"></div></details>
+<footer>58 Main draws from 2 June to 18 December 2026. <a href="https://github.com/MJohnstonAI/Hybrid-Expert-Prediction-System/blob/a18598aefb6060eb7065eed89c73da14a47659d2/data/draw_history.jsonl">Rows 1–57</a> are from the pinned HEPS ledger. <a href="https://www.powerball.net/southafrica/results/2026-12-18">Row 58</a> is a separate verified working observation. This is an exploratory map. It creates no forecast.</footer>
+</main>
+<script>
+const data=DATA_HERE;
+const $=id=>document.getElementById(id),fmt=n=>String(n).padStart(2,'0'),label=i=>data[i][0].slice(-2)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+data[i][0].slice(5,7)-1];
+let end=data.length,focusN=0,solo=-1,mode=0,reverse=false;
+function calculate(end,focusN){
+ let n=end-3,refs=data.slice(n,end).map(x=>x.slice(1)),nums=[...new Set(refs.flat())].sort((x,y)=>x-y);
+ let members=x=>refs.map((r,i)=>r.includes(x)?'abc'[i]:'').join('');
+ let active=focusN?[focusN]:solo>=0?refs[solo]:nums;
+ let hits=data.slice(0,n).map(r=>r.slice(1).filter(x=>active.includes(x)).length);
+ let sums=hits.slice(2).map((k,i)=>k+hits[i]+hits[i+1]),max=Math.max(...sums),pos=sums.indexOf(max);
+ return {n,refs,nums,members,active,hits,sums,max,pos};
+}
+function jump(i){let r=$('r'+i),s=$('scroll');s.scrollTop+=r.getBoundingClientRect().top-s.getBoundingClientRect().top-63;document.querySelectorAll('#bars button').forEach((b,j)=>b.classList.toggle('now',j===i));}
+function show(){
+ let {n,refs,nums,members,active,hits,sums,max,pos}=calculate(end,focusN);
+ $('date').value=end;$('prev').disabled=end<=6;$('next').disabled=end===data.length;
+ $('anchors').innerHTML=refs.map((r,i)=>'<div class="card" style="--hue:'+['#d18428','#497fc4','#138872'][i]+'"><div class="line"><button style="padding:3px 6px" class="'+(solo===i?'active':'')+'" data-date="'+i+'">'+label(n+i)+'</button><span>'+['Oldest','Middle','Newest'][i]+'</span></div><div class="numbers">'+r.map(x=>'<button class="'+('abc'[i])+(x===focusN?' sel':'')+'" data-n="'+x+'">'+fmt(x)+'</button>').join('')+'</div></div>').join('');
+ $('anchors').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{focusN=0;solo=solo===+b.dataset.date?-1:+b.dataset.date;show()});
+ $('anchors').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{solo=-1;focusN=focusN===+b.dataset.n?0:+b.dataset.n;show()});
+ const sum=hits.reduce((a,b)=>a+b,0);
+ $('summary').innerHTML=[[focusN?fmt(focusN):active.length,focusN?'Number traced':'Distinct numbers'],[sum,'Highlighted cells'],[hits.filter(x=>x>0).length+' / '+n,'Rows with a match'],[hits.filter(x=>x>=2).length,'Rows with 2+'],[(n*active.length/10).toFixed(1),'Expected cells under uniform']].map(x=>'<span><b>'+x[0]+'</b>'+x[1]+'</span>').join('');
+ let isPeak=i=>max>0&&i>=pos&&i<pos+3;
+ $('bars').innerHTML=hits.map((x,i)=>'<button title="'+label(i)+' · '+x+' matches" aria-label="'+label(i)+' · '+x+' matches" style="height:'+Math.max(4,x*(focusN?90:20))+'%" class="'+(isPeak(i)?'hot ': '')+(x===0?'zero':'')+'"></button>').join('');
+ $('bars').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>jump(i));
+ $('from').textContent=label(0);$('to').textContent=label(n-1);$('peak').textContent=max?label(pos)+' – '+label(pos+2)+' · '+max+' matches'+(sums.filter(x=>x===max).length>1?' (tied)':''):'No matches';
+ $('jump').onclick=()=>jump(reverse?pos+2:pos);$('jump').disabled=!max;
+ $('slots').className=mode?'':'active';$('cols').className=mode?'active':'';$('sort').textContent=reverse?'Oldest first':'Newest first';$('clear').disabled=!focusN&&solo<0;
+ let head=mode?nums.map(fmt):['1','2','3','4','5'];
+ let idx=hits.map((_,i)=>i);if(reverse)idx.reverse();
+ $('table').className=mode?'colmode':'';
+ $('table').innerHTML='<thead><tr><th>Date</th>'+head.map(h=>'<th>'+h+'</th>').join('')+'<th>Hits</th><th class="meta">3 rows¹</th></tr></thead><tbody>'+idx.map(i=>{
+ let row=data[i].slice(1),cells=mode?nums.map(x=>row.includes(x)?x:0):row;
+ return '<tr id="r'+i+'" class="'+(isPeak(i)?'rowhot':'')+'"><td>'+label(i)+'</td>'+cells.map(x=>'<td><i title="'+(x?refs.map((r,j)=>r.includes(x)?label(n+j):'').filter(Boolean).join(' + '):'')+'" class="'+(active.includes(x)?(solo>=0?'abc'[solo]:members(x)):'none')+'">'+(x?fmt(x):'')+'</i></td>').join('')+'<td class="'+(hits[i]>=2?'many':'')+'">'+hits[i]+'</td><td class="meta">'+(i>=2?sums[i-2]:'–')+'</td></tr>';
+ }).join('')+'</tbody>';
+ $('scroll').scrollTop=0;$('scroll').scrollLeft=0;
+ $('note').innerHTML='<p>¹ Three-row totals include that date and the two preceding dates. Under independent uniform draws each reference number has a 5/50 chance of appearing per historical row.</p>'+(end===58&&!focusN&&solo<0?'<p>Five rows contain exactly three highlighted cells. Uniform sampling predicts 4.94 such rows on average. Holding the 63 highlighted cells fixed, the chance of at least as many within-row pairs under the uniform model is 70.9%.</p><p>Of 99,999 shuffled row orders, 68,995 had a three-row peak of seven or more somewhere. Exact counting gives a probability of 68.84%. Neither comparison establishes unusual clustering. Rearranging rows tests timing while preserving all original number groups.</p>':'<p>The two research comparisons apply only to the original 18 December window with all numbers active. Other views are for exploration.</p>');
+}
+$('date').innerHTML=data.map((r,i)=>i>=5?'<option value="'+(i+1)+'">'+label(i)+'</option>':'').join('');
+function go(v){end=v;focusN=0;solo=-1;show()}
+$('date').onchange=e=>go(+e.target.value);$('prev').onclick=()=>go(end-1);$('next').onclick=()=>go(end+1);$('reset').onclick=()=>{reverse=false;mode=0;go(data.length)};
+$('slots').onclick=()=>{mode=0;show()};$('cols').onclick=()=>{mode=1;show()};$('sort').onclick=()=>{reverse=!reverse;show()};$('clear').onclick=()=>{focusN=0;solo=-1;show()};show();
+</script></body></html>
