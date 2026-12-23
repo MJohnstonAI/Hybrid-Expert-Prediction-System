@@ -1,0 +1,10 @@
+counts, shuffled averages, MC upper tails, Bonferroni:
+[ 1 10  6  3] [0.2760276  5.66366637 5.53965397 2.87318732] [0.2409 0.0495 0.4857 0.5557] [0.9636 0.198  1.     1.    ]
+Counter({0: 35, 2: 13, 5: 2})
+[{'date': '2026-11-20', 'unique_pairs': 69, 'labels': 35, 'complete_pairs': 3, 'covered_winners': 5, 'links': '09-33 | 39-43 | 39-46'}, {'date': '2026-12-15', 'unique_pairs': 53, 'labels': 35, 'complete_pairs': 4, 'covered_winners': 5, 'links': '03-17 | 03-41 | 17-37 | 37-42'}]
+Distinct eligible pairs and actors 53 35
+Frame 2 4
+Vertical 22 23
+Diagonal 20 25
+Star 13 17
+all state checks [ 34546 339221 317941 212347] covered main labels Counter({0: 1398755, 2: 556033, 3: 110308, 4: 48287, 5: 5377}) each type 8276 each type and all labels 1772

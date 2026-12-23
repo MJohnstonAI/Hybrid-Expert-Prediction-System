@@ -1,0 +1,14 @@
+mask eligible 1005 575
+recurring Vertical 1034 1026 10
+recurring Diagonal 826 806 6
+recurring Star 380 343 3
+Migration {'flagged': 123, 'hits': 12, 'fair': 12.3, 'matched_expected': 14.0881, 'variable': 37, 'information': 6.809, 'gain': -3.1849} active 45 halves/no two dates [-2.1745, -1.0104, -2.982]
+Incomplete {'flagged': 171, 'hits': 15, 'fair': 17.1, 'matched_expected': 13.1798, 'variable': 42, 'information': 8.2619, 'gain': -0.8661} active 44 halves/no two dates [-1.1693, 0.3032, -0.3347]
+Bridge {'flagged': 798, 'hits': 87, 'fair': 79.8, 'matched_expected': 81.7198, 'variable': 71, 'information': 15.8226, 'gain': -0.1542} active 45 halves/no two dates [-1.0922, 0.9381, -1.4986]
+Recurring {'flagged': 280, 'hits': 28, 'fair': 28.0, 'matched_expected': 29.6202, 'variable': 64, 'information': 13.1757, 'gain': -4.4821} active 39 halves/no two dates [0.1769, -4.6589, -4.3972]
+forward-1 {'flagged': 36, 'hits': 5, 'fair': 3.6, 'matched_expected': 4.9917, 'variable': 11, 'information': 1.8666, 'gain': -0.478} active 27 halves/no two dates [-0.745, 0.2671, -0.3238]
+forward0 {'flagged': 65, 'hits': 4, 'fair': 6.5, 'matched_expected': 5.1965, 'variable': 19, 'information': 3.4275, 'gain': -1.7153} active 37 halves/no two dates [-0.9187, -0.7967, -1.3788]
+forward1 {'flagged': 38, 'hits': 4, 'fair': 3.8, 'matched_expected': 4.5222, 'variable': 11, 'information': 2.1696, 'gain': -0.9182} active 24 halves/no two dates [-0.5108, -0.4074, -1.2059]
+backward-1 {'flagged': 33, 'hits': 4, 'fair': 3.3, 'matched_expected': 3.4024, 'variable': 13, 'information': 2.362, 'gain': -0.2045} active 23 halves/no two dates [0.1152, -0.3197, -0.1557]
+backward0 {'flagged': 56, 'hits': 2, 'fair': 5.6, 'matched_expected': 3.8857, 'variable': 17, 'information': 2.6669, 'gain': -2.0151} active 32 halves/no two dates [-0.2719, -1.7432, -1.6866]
+backward1 {'flagged': 42, 'hits': 2, 'fair': 4.2, 'matched_expected': 4.2746, 'variable': 10, 'information': 1.5058, 'gain': -1.9774} active 25 halves/no two dates [-0.1542, -1.8233, -1.872]

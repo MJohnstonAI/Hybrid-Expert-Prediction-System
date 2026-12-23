@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Main · Shape explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#192e43;font:15px/1.45 system-ui,Arial;font-variant-numeric:tabular-nums}main{width:min(1100px,100%);margin:auto;padding:20px}h1{letter-spacing:-1px;font-size:clamp(25px,4vw,36px);margin:5px 0}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0 10px}small{color:#38667b;font-size:12px;font-weight:bold;letter-spacing:1px}button,select{font:inherit;font-size:14px;background:white;color:#193950;border:1px solid #b6c9d2;border-radius:6px;padding:7px 10px;cursor:pointer;max-width:100%}button:hover{border-color:#1c6173}button:disabled{opacity:.45}button.on{color:white;background:#114c61}.top,.sub,.legend,.tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.top{justify-content:space-between}.card,details{background:white;border:1px solid #dbe5eb;border-radius:12px;padding:14px;margin-top:12px;min-width:0}#timeline{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;margin-top:8px}#timeline button{padding:5px 0;border:0;font-size:13px;background:#eaf0f4;color:#52687b}#timeline .pair{background:#afd8f6;color:#134875}#timeline .all{background:#116558;color:white}#timeline .selected{outline:2px solid #aa4119;outline-offset:1px}.note,footer{font-size:13px;color:#52677a}.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.ref{border-radius:8px;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.ref b{word-spacing:4px}.old{background:#ffe2ad;color:#61401c}.new{background:#bfdbff;color:#173f72}.both{background:linear-gradient(130deg,#ffe2ad 50%,#bfdbff 50%)}.win{background:#a8e8d8;color:#0f483f}.marked{outline:2px solid #b44a19;outline-offset:-2px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}.legend{font-size:12px;margin:8px 0}.legend span{padding:3px 6px;border-radius:4px}#grid{height:475px;overflow:auto;scroll-padding:46px 0}table{border-collapse:separate;border-spacing:0;text-align:center;width:100%;font-size:14px}th{background:#edf3f6;position:sticky;top:0;z-index:2;font-size:12px;color:#37586c}td,th{padding:5px 3px;border-bottom:1px solid #ecf1f4}td:first-child,th:first-child{text-align:left;white-space:nowrap;font-size:13px}td b{display:inline-block;border-radius:5px;min-width:33px;line-height:28px}td.pb{border-left:2px solid #9d89b4;color:#73558d}.pblit{background:#e7d8ff;color:#552576}.rolelist b{display:inline-block;min-width:33px;text-align:center;padding:4px 0;margin:4px 4px 2px 0;border:1px solid #be6838;border-radius:5px}
+#pairlist{display:flex;flex-wrap:wrap;gap:5px;max-height:230px;overflow:auto;margin:10px 0}.done{background:#d2f4eb;border-color:#80bbaa}.tabs button{padding:6px 8px}summary{cursor:pointer;font-weight:650}details p{font-size:14px}a{color:#18587b}footer{margin:15px 0}.summary{background:#f2f6f8;padding:10px;border-radius:8px;margin:10px 0}.summary b{color:#104868}
+@media(max-width:780px){main{padding:10px}.layout,.refs{grid-template-columns:1fr;gap:4px}.ref{padding:6px 10px}.layout .card:last-child{order:-1}.card{padding:10px}#timeline{gap:3px;grid-template-columns:repeat(10,1fr)}#pairlist{max-height:110px}td b{min-width:27px}#grid{height:370px}}
+</style></head><body><main>
+<small>HEPS · SOUTH AFRICAN POWERBALL MAIN · 2026</small>
+<div class="top"><h1>Do the shapes fill in?</h1><div class="sub"><button id="prev" aria-label="Earlier">←</button><select id="date" aria-label="Historical target"></select><button id="next" aria-label="Later">→</button><button id="toggle" class="on"></button></div></div>
+<p class="note">Historical replay only. The two draws before the target light up the older grid. The target is revealed afterwards. A split cell belongs to both earlier draws.</p>
+<div class="card"><h2>All 50 historical targets</h2><div id="timeline"></div><p class="note">From 30 June to 18 December, left to right. Each tile shows how many winners belonged to a pair completed on that date. Pick any tile. Hiding results also hides these counts.</p></div>
+<div id="refs" class="refs"></div>
+<div class="tabs" id="tabs"></div>
+<div class="layout">
+<div class="card"><h2>Earlier draws · sorted positions</h2><div class="legend"><span class="old">Earlier</span><span class="new">Later</span><span class="win">New target match</span><span class="marked">Selected</span><span class="pblit">PB only</span></div><div id="grid"></div><p class="note">The PB column uses only PowerBall matches. It never contributes to Main shapes. Repeated values keep their reference colour.</p></div>
+<div class="card" id="info"></div>
+</div>
+<section class="card"><h2>Do the patterns transfer across 50 draws?</h2>
+<div style="overflow:auto"><table><thead><tr><th>Rule</th><th>Hits / flags</th><th>Matched expectation</th><th>Log gain, nats</th></tr></thead>
+<tbody><tr><td>Migration</td><td>12 / 123</td><td>14.09</td><td>−3.18</td></tr><tr><td>Incomplete</td><td>15 / 171</td><td>13.18</td><td>−0.87</td></tr><tr><td>Bridge</td><td>87 / 798</td><td>81.72</td><td>−0.15</td></tr><tr><td>Recurring</td><td>28 / 280</td><td>29.62</td><td>−4.48</td></tr></tbody></table></div>
+<p class="note">One flag is one number on one target. All four fixed twofold weighting rules lost full-set log score. The comparison holds cumulative count, last-five frequency, recent membership and incumbent K13 status fixed. The expected column is a retrospective diagnostic given group occupancies.</p>
+<h2>Completed pairs across the whole grid</h2>
+<p>35 dates had no winners in completed pairs. On 13 dates, two winners were linked. No dates had three or four. On 20 November and 15 December, all five were linked. The pairs need not form a single connected group.</p>
+<p class="note">Only 34 of 9,999 shuffled histories had two or more such dates. This measure was selected after the outcomes were visible. It cannot establish predictive skill. The two dates left 11,931 and 5,377 qualifying lines respectively.</p></section>
+<details open><summary>How to interpret the evidence</summary>
+<p><b>Pair completion.</b> Look for a four-cell vertical or diagonal, or a five-cell plus or X. Exactly two unlit cells must carry different numbers. Both must arrive in the target. A frame is a vertical with matching lit ends. Click any shape to see its actual source cells. Multiple shapes can propose the same pair.</p>
+<p><b>Separate number tests.</b> Migration follows a direction through two reference rows on the old grid. Incomplete centres have at least three of four marked neighbours. Bridges join two separate marked components. Recurrence transfers an eight-cell pattern from earlier examples involving different centre numbers. The tests flag numbers, never complete boards.</p>
+<p><b>Evidence.</b> All four individual-number variants lost full-field log score against frequency and recency matched controls. Two targets had five winners joined by completed pairs. The all-five measure was chosen after seeing the data, so it needs fresh draws. Removing the 15 December example leaves one such date. No production authority.</p>
+</details>
+<footer>HEPS Main · 20 Dec 2026. <a href="https://github.com/MJohnstonAI/Hybrid-Expert-Prediction-System/blob/a18598aefb6060eb7065eed89c73da14a47659d2/data/draw_history.jsonl">57 canonical rows</a> plus a <a href="https://www.powerball.net/southafrica/results/2026-12-18">separate 18 December row</a>. The hide option supports visual inspection. These are retrospective examples, never blind forecasts.</footer>
+</main><script>
+const {dates,rows,pb,stats}=PAYLOAD;
+const $=x=>document.getElementById(x),num=n=>('0'+n).slice(-2),date=i=>dates[i].slice(-2)+' '+['Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(dates[i].slice(5,7))-6],fmt=r=>r.map(num).join(' ');
+const tabNames=['Pairs','Migration','Incomplete','Bridge','Recurring'];
+const explain=['','Project a straight or diagonal step from the older reference to the newer one. Only forward continuations without a reverse flag qualify.','At least three of the four orthogonal or diagonal neighbours are lit.','Unlit labels touch at least two separate groups, each containing multiple highlighted numbers.','A prior eight-neighbour pattern had more than 10% centre hits with different labels across at least three earlier dates.'];
+let t=56,visible=true,tab=0,selected=-1;
+$('date').innerHTML=stats.map((r,i)=>'<option value="'+(i+8)+'">'+date(i+8)+'</option>').join('');
+function render(){
+const s=stats[t-8],A=rows[t-2],B=rows[t-1],Y=rows[t],done=e=>Y.includes(e[1])&&Y.includes(e[2]);
+$('date').value=t;$('next').disabled=t===57;$('prev').disabled=t===8;$('toggle').textContent=visible?'Hide results':'Reveal results';
+$('timeline').innerHTML=stats.map((x,i)=>'<button class="'+(i+8===t?'selected ':'')+(visible?(x.h===5?'all':x.h?'pair':''):'')+'" title="'+date(i+8)+'" aria-label="'+date(i+8)+'">'+(visible?x.h:'·')+'</button>').join('');
+$('timeline').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(i+8));
+$('refs').innerHTML=[t-2,t-1,t].map((j,k)=>'<div class="ref '+['old','new','win'][k]+'"><span>'+date(j)+'</span><b>'+(k<2||visible?fmt(rows[j]):'Hidden')+'</b><span>PB '+(k<2||visible?num(pb[j]):'–')+'</span></div>').join('');
+$('tabs').innerHTML=tabNames.map((name,i)=>'<button class="'+(tab===i?'on':'')+'">'+name+'</button>').join('');
+$('tabs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{tab=i;selected=-1;render()});
+let mark=[],L=[],prompt='';
+if(!tab){
+ let order=s.shapes.map((x,i)=>i);
+ if(visible)order.sort((a,b)=>Number(done(s.shapes[b]))-Number(done(s.shapes[a])));
+ if(selected<0&&order.length)selected=order[0];
+ let pairs=new Set(s.shapes.filter(done).map(x=>x[1]*100+x[2]));
+ let chosen=s.shapes[selected];
+ if(chosen){mark=chosen[3];prompt=chosen[0]+' · '+date(Math.floor(Math.min(...mark)/5))+' – '+date(Math.floor(Math.max(...mark)/5))+' · '+num(chosen[1])+' + '+num(chosen[2])}
+ $('info').innerHTML='<h2>Which pairs could complete a shape?</h2><div class="summary"><b>'+s.n+' distinct pairs</b> in '+s.shapes.length+' shapes.'+(visible?' '+pairs.size+' pairs completed, touching '+s.h+' of 5 winners.':'')+'</div><p>For this grid, '+s.five.toLocaleString('en-US')+' of 2,118,760 results would link all five numbers through completed pairs.</p><p class="note">Select a pattern to outline its cells. '+(visible?'Completed shapes are listed first in green.':'Sorted by type and pair.')+'</p><div id="pairlist">'+order.map(j=>{let q=s.shapes[j];return '<button data-j="'+j+'" class="'+(selected===j?'on':visible&&done(q)?'done':'')+'">'+q[0]+' '+num(q[1])+'–'+num(q[2])+'</button>'}).join('')+'</div><b>'+prompt+'</b>';
+ $('pairlist').querySelectorAll('button').forEach(b=>b.onclick=()=>{let old=$('pairlist').scrollTop;selected=+b.dataset.j;render();$('pairlist').scrollTop=old});
+}else{
+ L=s.roles[tab-1];
+ $('info').innerHTML='<h2>'+tabNames[tab]+'</h2><p>'+explain[tab]+'</p><div class="summary">'+L.length+' flagged labels'+(visible?', '+L.filter(x=>Y.includes(x)).length+' in the target':'')+'</div><div class="rolelist">'+L.map(v=>'<b class="'+(visible&&Y.includes(v)?'win':'')+'">'+num(v)+'</b>').join('')+'</div><p class="note">All earlier occurrences of each flagged label are outlined. This view describes a standalone rule. It does not combine scores.</p>';
+}
+let body=rows.slice(0,t-2).map((r,i)=>'<tr id="r'+i+'"><td>'+date(i)+'</td>'+r.map((v,j)=>'<td><b class="'+(A.includes(v)?B.includes(v)?'both':'old':B.includes(v)?'new':visible&&Y.includes(v)?'win':'')+(mark.includes(i*5+j)||L.includes(v)?' marked':'')+'">'+num(v)+'</b></td>').join('')+'<td class="pb"><b class="'+([pb[t-2],pb[t-1]].includes(pb[i])?'pblit':visible&&pb[i]===pb[t]?'win':'')+'">'+num(pb[i])+'</b></td></tr>').join('');
+$('grid').innerHTML='<table><thead><tr><th>2026</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>PB</th></tr></thead><tbody>'+body+'</tbody></table>';
+if(mark.length){let q=$('r'+Math.floor(Math.min(...mark)/5)),g=$('grid');g.scrollTop+=q.getBoundingClientRect().top-g.getBoundingClientRect().top-90}else $('grid').scrollTop=0;
+}
+function go(i){t=i;selected=-1;render()}
+$('date').onchange=e=>go(+e.target.value);$('prev').onclick=()=>go(t-1);$('next').onclick=()=>go(t+1);$('toggle').onclick=()=>{visible=!visible;selected=-1;render()};render()
+</script></body></html>

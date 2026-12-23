@@ -1,0 +1,5 @@
+200 matched designs agree with simple set-based implementation.
+Exact permutation peak probability 4730417376339898/6872077053643725 0.6883533667352766
+Two same-row calculations agree at 0.7087852391985575
+Design stopped at availability. No historical signs scored.
+PASS. Data and control logic, 53 cutoffs, all solo views, both table orientations, row order, label selection and reset. Node DOM stub only.
