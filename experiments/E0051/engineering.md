@@ -1,0 +1,3 @@
+# Assembly implementation note
+
+While constructing masks the first run halted on an infeasible greedy order in the joint tie perturbation before a complete benchmark file was produced. No ranking criterion changes. If the greedy path stalls, return the first feasible completion by deterministic depth-first backtracking in that same rank order. Require increasing ranks within each arm to avoid permutations of identical solutions. Record the repairs explicitly. Do not drop a difficult seed, change baskets or relax the two-number cap. Choice uses no outcome information. The original historical default policy should require no such repair.
