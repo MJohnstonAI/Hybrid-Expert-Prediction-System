@@ -1,0 +1,5 @@
+date,design,core,strictly_better_ranked,success_options,core_counts,covered_0,covered_1,covered_2,covered_3,covered_4,possible_0,possible_1,possible_2,possible_3,possible_4,worst_fraction
+2026-11-24,default,6,6,41,3 3 3 3 3 5,0,0,15,10,5,35,210,315,140,15,0.0
+2026-11-24,isolated_maximin,6,6,41,0 1 2 2 2 4,6,10,9,4,1,35,210,315,140,15,0.02857142857142857
+2026-12-04,default,5,881,9,2 2 2 2 2 5,0,10,15,0,5,70,280,280,80,5,0.0
+2026-12-04,isolated_maximin,5,881,9,0 1 2 2 2 4,6,10,9,4,1,70,280,280,80,5,0.03214285714285714
