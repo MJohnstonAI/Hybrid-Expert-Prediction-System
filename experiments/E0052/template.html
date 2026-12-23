@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEPS • Where old pairs meet</title>
+<style>
+*{box-sizing:border-box}body{--ink:#102e38;--green:#036457;--paper:#f5f6f1;--muted:#4d6568;--line:#d4dddb;margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1100px;margin:auto;padding:0 24px}header{background:var(--ink);color:white}header>div{display:flex;align-items:center;justify-content:space-between;min-height:53px;font-size:12px;letter-spacing:1.6px;font-weight:680}header span{color:#abddd4}header b{font-weight:600;font-size:11px}
+h1,h2,p{margin:0}h1{font:normal clamp(32px,4.3vw,48px)/1.1 Georgia,serif;letter-spacing:-1px;margin:25px 0 9px}h2{font-size:19px;letter-spacing:-.4px}p{color:var(--muted)}.top{max-width:880px;font-size:16px}
+button,select{font:inherit;color:inherit;cursor:pointer;border-radius:7px;border:1px solid #c2d0cc;background:white;padding:9px 12px;font-weight:600}button:hover{border-color:#007f70;background:#eff9f7}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #00917f;outline-offset:2px}nav,.row,.tabs,.scrolltop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{justify-content:space-between;margin:22px 0 14px}nav .row{gap:5px}.on{background:var(--ink)!important;color:white;border-color:var(--ink)}.tabs{gap:0}.tabs button:first-child{border-radius:8px 0 0 8px}.tabs button:last-child{border-radius:0 8px 8px 0}.panel{border:1px solid var(--line);border-radius:13px;background:white}
+.deck{display:grid;grid-template-columns:1fr 342px;gap:16px}.left,.right{padding:20px;min-width:0}.scrolltop{justify-content:space-between;gap:5px}
+.small{font-size:13px;color:var(--muted)}.over{font-size:11px;letter-spacing:1.3px;font-weight:720;color:var(--muted);text-transform:uppercase}
+.draw{display:grid;grid-template-columns:102px 1fr;align-items:center;gap:8px;margin-top:8px}.draw label{font-weight:650;font-size:13px}.balls,.legend{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ball{display:inline-block;width:34px;text-align:center;border-radius:18px;padding:5px 0;font-weight:720}
+.legend{gap:8px 16px;padding:13px 0 9px;border-top:1px solid var(--line);margin-top:16px;font-size:12px;font-weight:600}
+i{display:inline-block;width:12px;height:12px;vertical-align:-1px;border-radius:3px;margin-right:5px}
+.pen{background:#d9e9fc;color:#174a76}.last{background:#056459;color:white}.blank{background:#ffe09b;color:#583606}.reveal{background:var(--ink);color:white}.mat{display:grid;grid-template-columns:84px repeat(5,1fr);align-items:center;gap:5px}
+.mat>span{text-align:center;padding:11px 1px;background:#f1f4f3;color:#5c7071;border-radius:6px;font:600 17px/1.25 ui-monospace,monospace}
+.mat .reveal{background:#635782;color:white}.mat .pen,.mat .last,.mat .blank{font-weight:800}.mat .pen{background:#d9e9fc;color:#174a76}.mat .last{background:#056459;color:white}.mat .blank{background:#ffe09b;color:#583606;box-shadow:inset 0 0 0 2px #dc9f28}
+.mat .dim{background:none!important;font:600 12px/1.2 system-ui;color:var(--muted);padding:1px 0}.mat .dt{text-align:left}.note{margin:12px 0 0}.result{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+.tag{font-size:12px;padding:5px 9px;border-radius:6px;font-weight:700;background:#eef2f2;color:#375558}.ok{background:#cef3da;color:#16513a}.warn{background:#fff0d0;color:#805101}
+#pick{font-size:13px;max-width:100%}.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px -4px 0 0;padding-right:5px;max-height:331px;overflow-y:auto;scrollbar-width:thin}
+.list button{font-size:13px;padding:8px 0;min-width:0}.list button.hit{background:#d8f6e7;border-color:#65b299;color:#185640}.list button.selected{box-shadow:inset 0 0 0 2px var(--ink);border-color:var(--ink)}
+#sub{margin:6px 0;font-size:13px}#metrics{margin-top:16px;padding:14px;border-radius:9px;background:#edf5f2;color:#244e49;font-size:14px}#metrics strong{display:block;font:normal 26px Georgia,serif;margin:3px 0 5px}
+footer{margin:18px 0 36px;color:var(--muted);font-size:13px}#history{font-size:14px;line-height:1.45}#outcome{margin-top:6px}#hidden{margin-left:auto;font-size:13px;padding:6px 10px}
+@media(max-width:860px){.deck{grid-template-columns:1fr 275px}.left,.right{padding:14px}.mat{grid-template-columns:65px repeat(5,1fr)}.draw{grid-template-columns:80px 1fr}.draw label{font-size:12px}.list{grid-template-columns:repeat(2,1fr)}main,header>div{padding:0 14px}}
+@media(max-width:700px){.deck{grid-template-columns:100%}.list{grid-template-columns:repeat(4,1fr);max-height:215px}.tabs{width:100%}.tabs button{flex:1;font-size:13px;padding:10px 3px}nav{margin-top:14px}nav .row{width:100%}#date{flex:1}header span{display:none}.left,.right{padding:13px}.mat>span{font-size:15px}.mat{gap:4px;grid-template-columns:58px repeat(5,1fr)}.legend{gap:7px}.ball{width:30px;padding:4px 0}.top{font-size:14px}.result{gap:5px}.list button{font-size:12px}h1{margin-top:17px}}
+@media(max-width:360px){.list{grid-template-columns:repeat(3,1fr)}.draw{grid-template-columns:67px 1fr}.balls{gap:3px}.ball{width:26px;font-size:13px}}
+</style>
+<header><div>HEPS <span> / MAIN RESEARCH</span> <b>E0052 · HISTORICAL REPLAY</b></div></header>
+<main>
+<h1>Where old pairs meet</h1>
+<p class="top" id="intro"></p>
+<nav><div class="tabs"><button id="pair">Two return together</button><button id="one">One partner returns</button></div>
+<div class="row"><button id="prev" aria-label="Previous draw">←</button><select id="date" aria-label="Target date"></select><button id="next" aria-label="Next draw">→</button></div></nav>
+<div class="deck">
+<section class="panel left">
+<div class="scrolltop"><h2 id="title"></h2><span class="tag" id="shape"></span></div>
+<div id="support"></div>
+<div class="legend"><span><i class="pen"></i>Earlier draw</span><span><i class="last"></i>Latest draw</span><span><i style="background:#635782"></i>Both</span><span><i class="blank"></i>Open cell</span></div>
+<div id="grid"></div><p class="note" id="history"></p>
+<div class="result"><span class="over">Target result</span><button id="hidden">Hide results</button></div>
+<div id="outcome" class="row" aria-live="polite"></div>
+</section>
+<section class="panel right">
+<div class="scrolltop"><h2 id="count"></h2><select id="pick" aria-label="Display filter"><option value="all">All</option><option value="yes">Hits</option><option value="no">Misses</option></select></div>
+<p id="sub"></p><div id="list" class="list"></div><div id="metrics"></div></section>
+</div>
+<footer>South African PowerBall Main · 2026 · Each historical row is sorted from smallest to largest. The grid shows one qualifying formation per candidate or pair. Only the cells in that formation are highlighted. All 51 dates were known during design. Hiding results helps inspection and does not create a blind test.</footer>
+</main>
+<script>
+const [dates,h,cases]=@@DATA@@;
+const $=id=>document.getElementById(id),num=x=>String(x).padStart(2,'0'),fmt=i=>new Date(dates[i]+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+let t=58,mode=1,selected=0,show=true;
+const balls=(i,cls)=>h[i].map(n=>'<span class="ball '+cls+'">'+num(n)+'</span>').join('');
+$('date').innerHTML=dates.slice(8).map((d,i)=>'<option value="'+(i+8)+'">'+fmt(i+8)+' 2026</option>').reverse().join('');
+function review(v){
+ $('support').innerHTML=[t-2,t-1].map(i=>'<div class="draw"><label>'+fmt(i)+'</label><div class="balls">'+balls(i,i===t-2?'pen':'last')+'</div></div>').join('');
+ $('outcome').innerHTML=show?balls(t,'reveal')+(v?'<span class="tag '+(v[3]?'ok':'')+'">'+(v[3]?(mode?'Both returned':'Returned'):(mode?'Incomplete pair':'Miss'))+'</span>':''):'<span class="small">Results hidden.</span>';
+ if(!v){$('title').textContent='No matching entry';$('shape').textContent='';$('grid').innerHTML='';$('history').textContent='Choose another date or display filter.';return}
+ const [labels,tag,pos,hit,matched,anchor,alternatives]=v;
+ $('title').textContent=mode?'Pair '+labels.map(num).join(' + '):'Partner '+num(labels[0])+' of '+num(anchor);
+ $('shape').textContent=mode?'Template '+tag:tag;
+ const p=new Set(pos.map(x=>x.join(','))),rows=pos.map(x=>x[0]);
+ let grid='<div class="mat"><span class="dim dt">Date</span>'+[1,2,3,4,5].map(i=>'<span class="dim">S'+i+'</span>').join('');
+ let a=Math.min(...rows),b=Math.max(...rows);
+ while(b-a<2){if(a>0)a--;else if(b<t-3)b++;else break}
+ for(let i=a;i<=b;i++){
+  grid+='<span class="dim dt">'+fmt(i)+'</span>';
+  h[i].forEach((x,j)=>{let color=!p.has([i,j].join(','))?'':labels.includes(x)?'blank':h[t-1].includes(x)&&!h[t-2].includes(x)?'last':h[t-2].includes(x)&&!h[t-1].includes(x)?'pen':'reveal';
+   grid+='<span class="'+color+'" title="'+fmt(i)+' · rank '+(j+1)+'">'+num(x)+'</span>'});
+ }
+ $('grid').innerHTML=grid+'</div>';
+ const pair=mode?labels:[labels[0],anchor],dates0=h.slice(0,t-2).flatMap((row,i)=>pair.every(n=>row.includes(n))?[fmt(i)]:[]);
+ $('history').innerHTML='<strong>'+pair.map(num).join(' and ')+'</strong> appeared together on '+dates0.join(', ')+'. '+(mode?'The two open cells come from different rows.':(matched?'Matched '+(alternatives.length===1?'alternative was ':'alternatives were ')+alternatives.map(num).join(', ')+'.':'No matched alternative was available, so this label received no extra weight.'));
+}
+function render(reset=true){
+ $('prev').disabled=t===8;$('next').disabled=t===58;$('date').value=t;
+ $('one').className=mode?'':'on';$('pair').className=mode?'on':'';
+ $('hidden').textContent=show?'Hide results':'Show results';$('pick').disabled=!show;
+ if(!show)$('pick').value='all';
+ $('intro').textContent=mode?'Across 51 draws, 25 pairs returned together. Given the numbers of old pairs and shape matches in those draws, the comparison model expected 24.87.':'Among 113 partner candidates with comparable alternatives, 14 returned. Matching on historical features and the number of winners in each group gave an expectation of 11.45.';
+ const values=cases[t-8],all=values[mode],hits=all.filter(v=>v[3]).length,filter=$('pick').value;
+ let visible=all.map((v,i)=>i).filter(i=>filter==='all'||Boolean(all[i][3])===(filter==='yes'));
+ if(reset||!visible.includes(selected))selected=visible[0];
+ $('count').textContent=all.length+(mode?' pairs':' partners');
+ $('sub').textContent=show?hits+' hits and '+(all.length-hits)+' misses. Choose any '+(mode?'pair.':'partner.'):'Choose a highlighted formation to inspect.';
+ $('list').innerHTML=visible.map(i=>'<button class="'+(show&&all[i][3]?'hit ':'')+(i===selected?'selected':'')+'" data-key="'+i+'">'+all[i][0].map(num).join(' · ')+(show&&all[i][3]?' ✓':'')+'</button>').join('');
+ const m=all.filter(v=>mode||v[4]),yes=m.filter(v=>v[3]).length;
+ $('metrics').innerHTML=show?'<span class="over">'+(mode?'Pair overlap':'Matched partners')+' · '+fmt(t)+'</span><strong>'+yes+' vs '+values[mode+2].toFixed(2)+'</strong>'+(mode?'Observed pair hits versus expected overlap given the realized counts.':'Observed versus expected hits among '+m.length+' comparable candidates.')+' This comparison uses the result.':'Historical rows only. The two anchor draws precede this date.';
+ review(all[selected]);
+}
+$('list').onclick=e=>{if(e.target.dataset.key!==undefined){selected=Number(e.target.dataset.key);let top=$('list').scrollTop;render(false);$('list').scrollTop=top}};
+function change(v){t=v;$('pick').value='all';render();$('list').scrollTop=0}
+$('prev').onclick=()=>change(t-1);$('next').onclick=()=>change(t+1);$('date').onchange=()=>change(Number($('date').value));
+$('pair').onclick=()=>{mode=1;change(t)};$('one').onclick=()=>{mode=0;change(t)};
+$('hidden').onclick=()=>{show=!show;render(false)};$('pick').onchange=()=>render();
+selected=cases[t-8][mode].findIndex(v=>v[3]);render(false);
+</script></html>
