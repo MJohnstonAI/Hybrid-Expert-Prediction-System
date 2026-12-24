@@ -1,0 +1,5 @@
+design,game,mean_support,retained,null_retained,available_four,null_available_four,any_basket_four,best_mean,best_max,three,four,exact,reference_pb4,reference_pb5,matched_pb4,matched_pb5,reference_pb_ge1,matched_pb_ge1,reference_pb_ge2,matched_pb_ge2,reference_pb_ge3,matched_pb_ge3
+main,main,23.933333333333334,38,35.9,2,2.2885810568445697,2,1.5333333333333334,3,1,0,0,0,0,0,0,8,8,0,0,0,0
+main,xtra,23.933333333333334,28,35.9,2,2.2885810568445697,1,1.3333333333333333,3,1,0,0,0,0,0,0,6,7,0,0,0,0
+xtra,main,28.6,42,42.9,6,4.229687175517756,0,1.6,3,1,0,0,0,0,0,0,6,8,1,2,0,0
+xtra,xtra,28.6,44,42.9,5,4.229687175517756,0,1.6,2,0,0,0,0,0,0,0,8,9,2,0,0,0
