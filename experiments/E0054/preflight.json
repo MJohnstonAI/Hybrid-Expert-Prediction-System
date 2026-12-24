@@ -1,0 +1,44 @@
+{
+  "target": "2026-12-25",
+  "through": "2026-12-22",
+  "canonical": 57,
+  "working_supplements": 2,
+  "snapshot_sha256": "9f57296b4f52ee5eec7e608bdaa158f331effb7ae21289eb62c9382b290b6a9a",
+  "main_boards_built": 0,
+  "cutoff": {
+    "recency_update": {
+      "above": 8,
+      "tied": 5,
+      "seats": 5,
+      "ways": 1,
+      "required": 13
+    },
+    "hard": {
+      "above": 9,
+      "tied": 5,
+      "seats": 4,
+      "ways": 5,
+      "required": 9
+    },
+    "recent5": {
+      "above": 5,
+      "tied": 15,
+      "seats": 8,
+      "ways": 6435,
+      "required": 5
+    }
+  },
+  "union": 23,
+  "shared": 3,
+  "any4_lines": 73780,
+  "any5_lines": 3714,
+  "any4_null": 0.034822254526232325,
+  "any5_null": 0.0017529120806509468,
+  "k13_units4": 2.6595054430105978,
+  "k13_units5": 2.885780885780886,
+  "unique_contributions": {
+    "recency_update": 0,
+    "hard": 6,
+    "recent5": 4
+  }
+}
