@@ -1,0 +1,23 @@
+# E0054 | How much can regrouping the same numbers buy?
+
+24 December 2026 SAST. Architecture challenger and quantitative auditor. Research branch only, no production, new forecast, freeze, registry change or slate authority. Known outcomes and E0051–53 were seen before design. This is a retrospective engineering test. It cannot establish predictive evidence by selecting a policy from this history.
+
+## Population, order and comparisons
+
+Use Main only. Pinned main a18598aefb6060eb7065eed89c73da14a47659d2 has 57 canonical draws through 15 December. Use the separate E0051 working snapshot with two additional results through 22 December. Each target uses its entire prefix from 2 June. Evaluate every Tuesday and Friday from 3 November through 22 December, 15 targets with 44–58 priors. No scoring earlier dates, weekday selection or physical assumptions. Compute all probabilities, both layouts and their hash using the prefix alone, then reveal and score each target. Keep December 18's actual archive separate. Friday readiness is a prefix and basket stability check only. No future boards.
+
+Reproduce E0051's ordinary 7 E0042 adaptive, 7 E0039 hard, 6 RECENT5 reference, same seeded priorities, enumerate all 1,287 five-sets in each K13 with the established deterministic tie rule and no shared triple. Same PB schedule by slot for both layouts. Do not use PB for Main. Retain full-set log ratios to uniform for the three laws, E0030, cumulative frequency and the E0051 reference B (.35/.35/.30). No field, feature, ranking, acquisition or learned parameter changes. An assembly change earns zero incremental proper-score credit.
+
+## Bound the opportunity before interpreting any engineering gain
+
+Separate fixed-basket retention, zeros, four-plus and all five from actual board exposure. Record how often four could even be grouped inside one basket and how often at least four appeared anywhere on the deployed boards. The latter is an upper bound. Report a second, deliberately generous ceiling by allowing the best possible final cutoff-tie choice inside each K13 while freezing all upstream groups. Report exact average per-arm retention and four-plus chances over uniform cutoff choices. No oracle choices feed assembly. No expanded pool receives acquisition credit.
+
+## One portfolio intervention
+
+Does the benchmark leave simultaneous improvements under all three stated probability laws when no number's exposure can change? Starting at the reference, take at most ten best improving moves. Examine every pair of board positions and every unordered repartition of those ten entries into two legal boards. Keep common entries on both, assign the lexicographically smaller new set to the earlier slot and discard identity swaps. Each candidate must preserve the count of each of the 50 labels across the entire 20, 20 different Main lines, the PB schedule and overlap at most two. This allows cross-basket boards downstream of the frozen input. It does not force each final board into a K13.
+
+Compute exact four-plus neighborhood mass and exact-five mass under each full law. Reject any move reducing any of the six portfolio masses beyond numerical tolerance (1e−12 relative). Choose largest minimum relative four-plus improvement over the original three portfolio masses, then largest relative four-plus improvement under B, then exact-five improvement under B. Compare objectives rounded to 12 decimals, require a strict lexicographic improvement and use first pair and lexicographic order for exact ties. No parameter search. Recheck final domination against the original, otherwise fall back. Stop on no move or at the fixed budget. This is local search, without a global optimality claim. Verify via explicit neighborhood enumeration. The uniform law must give identical four-plus and exact-five coverage. Check cumulative frequency and E0030 outside the protected set. Measure fragility by reallocating mass from newly covered outcomes to lost ones.
+
+## Decision
+
+Keep as an engineering option only if all constraints hold on every date, all three four-plus masses rise together on at least 8/15 dates and mean relative four-plus gain under B reaches 1%. This is a practical screen chosen in advance, without significance interpretation. Otherwise stop at a diagnostic. Compare realized best Main, four-plus, exact five and same-board PB separately. No observed lift can promote the method on these exposed data. Report uncertainty using exact IID geometry, including the probability that coverage changes on the winning set. No claims of independent experts or 300 independent observations. No reconfiguration after scoring.
