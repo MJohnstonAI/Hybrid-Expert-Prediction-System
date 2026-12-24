@@ -1,0 +1,46 @@
+{
+  "targets": 15,
+  "fully_prior_draws": [
+    44,
+    58
+  ],
+  "single_k13_possible": 2,
+  "oracle_tie_ceiling_dates": 6,
+  "deployed_possible": 2,
+  "expected_deployed_possible": 2.2885810568445697,
+  "k13_hits": {
+    "recency_update": 19,
+    "hard": 18,
+    "recent5": 23
+  },
+  "realized": {
+    "base_four": 0,
+    "base_five": 0,
+    "base_four_pb": 0,
+    "base_five_pb": 0,
+    "new_four": 0,
+    "new_five": 0,
+    "new_four_pb": 0,
+    "new_five_pb": 0
+  },
+  "no_mass_loss": true,
+  "strict_all_three_dates": 2,
+  "B_four_plus_mean_relative_gain": 0.00035787027230677705,
+  "B_median_changed_margin": 0.00046709055924854377,
+  "grouping_pass": false,
+  "log_ratios_to_uniform": {
+    "recency_update": -0.41789099638837035,
+    "hard": -0.37398563670759416,
+    "recent5": 0.20275178392384166,
+    "frequency": 0.7712224309622112,
+    "incumbent": 0.021547307148089223,
+    "uniform": 0.0,
+    "B": -0.10860538371282931
+  },
+  "tie_gain_nats": -0.375457130658147,
+  "tie_vs_uniform_nats": -0.17270534673430535,
+  "max_given_observed_counts": 1.9164787175434057,
+  "expected_tie_gain_if_true_nats": 0.05487854707911933,
+  "independent_fixed_design_cantelli": 0.012576263388524179,
+  "tie_pass": false
+}

@@ -149,7 +149,10 @@ def audit(fields, old, new):
     for event,a,b in zip((4,5), outcomes(old),outcomes(new)):
         assert len(a)==len(b)
         if event==4:
-            for lines in (a,b):
+            for lines,boards in ((a,old),(b,new)):
+                counts = exposure(lines)
+                allocated = exposure(boards)
+                assert all(counts[j]==100+176*allocated[j] for j in range(1,51))
                 assert sum((v & support).bit_count()==4 for v in lines)==100*(50-d)
                 assert sum((v & support).bit_count()==5 for v in lines)==20*(1+5*(d-5))
         masks = sorted(a|b)
