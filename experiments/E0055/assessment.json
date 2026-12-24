@@ -1,0 +1,16 @@
+{
+  "through": "2026-12-22",
+  "rows_per_game": 59,
+  "targets": 15,
+  "hurdle": 4.382026634673881,
+  "screens": {
+    "main_reference": false,
+    "xtra_reference": false,
+    "main_distance": false,
+    "xtra_distance": false
+  },
+  "xtra_w8_size": 19,
+  "xtra_13_subsets": 27132,
+  "p_zero_four_in_15_under_iid": 0.9684736237782587,
+  "new_boards_issued": 0
+}
