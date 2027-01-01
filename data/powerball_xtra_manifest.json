@@ -6,10 +6,10 @@
   "predecessor_label": "PowerBall Plus",
   "canonical_ledger": "data/powerball_xtra_history.jsonl",
   "schema": "data/powerball_xtra_schema.json",
-  "canonical_row_count": 60,
+  "canonical_row_count": 61,
   "first_canonical_draw_date": "2026-06-02",
-  "latest_canonical_draw_date": "2026-12-25",
-  "latest_canonical_draw_id": 1784,
+  "latest_canonical_draw_date": "2026-12-29",
+  "latest_canonical_draw_id": 1785,
   "latest_data_quality": "externally_corroborated_independent_public_archives_pending_official_sizekhaya_verification",
   "missing_expected_draw_dates": [],
   "state_is_complete_through_latest_expected_draw": true,
@@ -65,7 +65,8 @@
       "2026-12-15",
       "2026-12-18",
       "2026-12-22",
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-29"
     ],
     "rule": "Do not strip pending_official_source_verification flags or represent these rows as official-source verified until the configured official source is successfully checked."
   },
@@ -92,6 +93,7 @@
     "2026-12-05 reconciliation: appended 2026-12-01 and 2026-12-04 XTRA draws 1777–1778, corroborated against lottery.co.za and powerball.net 2026 results histories and consistent with The Citizen; configured official endpoint returned a client-rendered shell with no results. Canonical XTRA ledger date-complete through 2026-12-04 (54 rows, IDs 1725–1778). Machine and mechanism unknown; official-source verification pending.",
     "2026-12-12 reconciliation: appended 2026-12-08 and 2026-12-11 XTRA draws 1779–1780, cross-checked powerball.net and lottery.co.za XTRA results. Configured official endpoint inaccessible via current retrieval tool; official-source verification remains pending. Canonical XTRA ledger date-complete through 2026-12-11 (56 rows, IDs 1725–1780). No machine or mechanism inferred.",
     "2026-12-17 reconciliation: appended XTRA draw 1781 for 2026-12-15, corroborated against powerball.net and lottery.co.za. Official endpoint inaccessible in this session; official verification pending. Active ledger date-complete through 2026-12-15 (57 draws, ids 1725–1781).",
-    "2026-12-29 reconciliation: appended 2026-12-18, 2026-12-22 and 2026-12-25 XTRA draws 1782–1784, corroborated against lottery.co.za XTRA 2026 archive and za.national-lottery.com XTRA results history. Configured official National Lottery endpoint inaccessible via retrieval; official verification remains pending. Active ledger date-complete through 2026-12-25 (60 draws, IDs 1725–1784). Machine and draw method not independently verified."
+    "2026-12-29 reconciliation: appended 2026-12-18, 2026-12-22 and 2026-12-25 XTRA draws 1782–1784, corroborated against lottery.co.za XTRA 2026 archive and za.national-lottery.com XTRA results history. Configured official National Lottery endpoint inaccessible via retrieval; official verification remains pending. Active ledger date-complete through 2026-12-25 (60 draws, IDs 1725–1784). Machine and draw method not independently verified.",
+    "2027-01-01 reconciliation: appended 2026-12-29 XTRA draw 1785, corroborated against lottery.co.za and the dated za.national-lottery.com XTRA results page. Configured official National Lottery endpoint inaccessible via retrieval; official verification pending. Active ledger date-complete through 2026-12-29 (61 draws, IDs 1725–1785). Machine and draw method not independently verified."
   ]
 }
